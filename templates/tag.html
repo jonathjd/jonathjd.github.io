@@ -1,24 +1,11 @@
 {{define "title"}}Tagged “{{.Tag.Name}}” — {{.Site.Config.Title}}{{end}}
+
 {{define "content"}}
 <section class="section">
     <h1>Tagged “{{.Tag.Name}}”</h1>
-    <p class="tag-count-line">
-        {{.Tag.Count}} article{{if ne .Tag.Count 1}}s{{end}}
-    </p>
+    <p class="tag-count-line">{{.Tag.Count}} article{{if ne .Tag.Count 1}}s{{end}}</p>
 
-    <ul class="article-list">
-        {{range .Articles}}
-        <li class="article-item">
-            <time datetime="{{.Date}}">{{formatDate .ParsedDate}}</time>
-            <div>
-                <a href="{{.URL}}" class="article-title">{{.Title}}</a>
-                {{if .Description}}
-                <p class="article-desc">{{.Description}}</p>
-                {{end}}
-            </div>
-        </li>
-        {{end}}
-    </ul>
+    {{template "article-list" .Articles}}
 </section>
 
 <nav class="article-nav">

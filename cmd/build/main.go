@@ -92,7 +92,13 @@ type SiteConfig struct {
 	Author      string `yaml:"author"`
 	Description string `yaml:"description"`
 	BaseURL     string `yaml:"base_url"`
+	// XPNamespace is the counter namespace for article XP. Set it to "off"
+	// to disable the XP widget entirely.
+	XPNamespace string `yaml:"xp_namespace"`
 }
+
+// defaultXPNamespace is used when config.yaml doesn't set xp_namespace.
+const defaultXPNamespace = "jonathjd-github-io"
 
 type Site struct {
 	Config   SiteConfig
@@ -100,8 +106,11 @@ type Site struct {
 	News     []NewsItem
 	CV       CV
 	Tags     []Tag
-	// AssetVersion busts browser caches when the stylesheet changes
-	AssetVersion string
+}
+
+// XPEnabled reports whether the XP widget should be rendered.
+func (s *Site) XPEnabled() bool {
+	return s.Config.XPNamespace != "" && s.Config.XPNamespace != "off"
 }
 
 // RSS types
@@ -125,7 +134,8 @@ type RSSItem struct {
 	PubDate     string `xml:"pubDate"`
 }
 
-var frontmatterRegex = regexp.MustCompile(`(?s)^---\n(.+?)\n---\n(.*)$`)
+// Leading whitespace and CRLF line endings are tolerated.
+var frontmatterRegex = regexp.MustCompile(`(?s)^\s*---\r?\n(.+?)\r?\n---\r?\n(.*)$`)
 
 func main() {
 	serve := flag.Bool("serve", false, "Start a local development server")
@@ -166,7 +176,6 @@ func build() error {
 
 	// Must run before rendering: templates receive copies of the articles
 	buildTags(site)
-	site.AssetVersion = fileHash("static/style.css")
 
 	// Clean and create output directory
 	os.RemoveAll("output")
@@ -213,16 +222,24 @@ func build() error {
 func loadConfig(site *Site) error {
 	data, err := os.ReadFile("config.yaml")
 	if err != nil {
+		if !os.IsNotExist(err) {
+			return err
+		}
 		// Default config
 		site.Config = SiteConfig{
 			Title:       "Jons Website",
 			Author:      "Jonathan Dickinson",
 			Description: "Personal website",
-			BaseURL:     "jonathjd.github.io",
+			BaseURL:     "https://jonathjd.github.io",
 		}
-		return nil
+	} else if err := yaml.Unmarshal(data, &site.Config); err != nil {
+		return err
 	}
-	return yaml.Unmarshal(data, &site.Config)
+
+	if site.Config.XPNamespace == "" {
+		site.Config.XPNamespace = defaultXPNamespace
+	}
+	return nil
 }
 
 func loadArticles(site *Site) error {
@@ -257,6 +274,10 @@ func loadArticles(site *Site) error {
 
 		if article.Draft {
 			continue
+		}
+
+		if article.ParsedDate.IsZero() {
+			warn("%s: unparseable date %q (want YYYY-MM-DD)", entry.Name(), article.Date)
 		}
 
 		article.Slug = strings.TrimSuffix(entry.Name(), ".md")
@@ -366,6 +387,23 @@ func fileHash(path string) string {
 	return hex.EncodeToString(sum[:])[:8]
 }
 
+// assetURL returns the public URL of a file in static/ with a content hash
+// appended, so browsers refetch it whenever it changes. Hashes are cached.
+func assetURL() func(name string) string {
+	cache := map[string]string{}
+	return func(name string) string {
+		if url, ok := cache[name]; ok {
+			return url
+		}
+		url := "/" + name
+		if hash := fileHash(filepath.Join("static", name)); hash != "" {
+			url += "?v=" + hash
+		}
+		cache[name] = url
+		return url
+	}
+}
+
 func slugify(s string) string {
 	return strings.Trim(nonAlnum.ReplaceAllString(strings.ToLower(s), "-"), "-")
 }
@@ -443,9 +481,14 @@ func loadNews(site *Site) error {
 
 	for _, item := range items {
 		var buf bytes.Buffer
-		md.Convert([]byte(item.Content), &buf)
+		if err := md.Convert([]byte(item.Content), &buf); err != nil {
+			return fmt.Errorf("news item %s: %w", item.Date, err)
+		}
 
-		parsed, _ := time.Parse("2006-01-02", item.Date)
+		parsed, err := time.Parse("2006-01-02", item.Date)
+		if err != nil {
+			warn("news.yaml: unparseable date %q (want YYYY-MM-DD)", item.Date)
+		}
 		site.News = append(site.News, NewsItem{
 			Date:       item.Date,
 			Content:    template.HTML(buf.String()),
@@ -481,8 +524,12 @@ type Templates struct {
 	Tags     *template.Template
 }
 
+// Templates shared by every page.
+var sharedTemplates = []string{"templates/base.html", "templates/partials.html"}
+
 func loadTemplates() (*Templates, error) {
 	funcMap := template.FuncMap{
+		"asset": assetURL(),
 		"formatDate": func(t time.Time) string {
 			return t.Format("January 2, 2006")
 		},
@@ -494,48 +541,29 @@ func loadTemplates() (*Templates, error) {
 		},
 	}
 
-	parse := func(files ...string) (*template.Template, error) {
-		return template.New("").Funcs(funcMap).ParseFiles(files...)
+	t := &Templates{}
+	pages := []struct {
+		name string
+		dest **template.Template
+	}{
+		{"index", &t.Index},
+		{"article", &t.Article},
+		{"articles", &t.Articles},
+		{"cv", &t.CV},
+		{"tag", &t.Tag},
+		{"tags", &t.Tags},
 	}
 
-	index, err := parse("templates/base.html", "templates/index.html")
-	if err != nil {
-		return nil, fmt.Errorf("index: %w", err)
+	for _, p := range pages {
+		files := append(append([]string{}, sharedTemplates...), "templates/"+p.name+".html")
+		parsed, err := template.New("").Funcs(funcMap).ParseFiles(files...)
+		if err != nil {
+			return nil, fmt.Errorf("%s: %w", p.name, err)
+		}
+		*p.dest = parsed
 	}
 
-	article, err := parse("templates/base.html", "templates/article.html")
-	if err != nil {
-		return nil, fmt.Errorf("article: %w", err)
-	}
-
-	articles, err := parse("templates/base.html", "templates/articles.html")
-	if err != nil {
-		return nil, fmt.Errorf("articles: %w", err)
-	}
-
-	cv, err := parse("templates/base.html", "templates/cv.html")
-	if err != nil {
-		return nil, fmt.Errorf("cv: %w", err)
-	}
-
-	tag, err := parse("templates/base.html", "templates/tag.html")
-	if err != nil {
-		return nil, fmt.Errorf("tag: %w", err)
-	}
-
-	tags, err := parse("templates/base.html", "templates/tags.html")
-	if err != nil {
-		return nil, fmt.Errorf("tags: %w", err)
-	}
-
-	return &Templates{
-		Index:    index,
-		Article:  article,
-		Articles: articles,
-		CV:       cv,
-		Tag:      tag,
-		Tags:     tags,
-	}, nil
+	return t, nil
 }
 
 func renderIndex(site *Site, tmpl *Templates) error {
@@ -553,7 +581,7 @@ func renderIndex(site *Site, tmpl *Templates) error {
 	}{
 		Site:           site,
 		RecentArticles: take(site.Articles, 5),
-		RecentNews:     takeNews(site.News, 5),
+		RecentNews:     take(site.News, 5),
 	}
 
 	return tmpl.Index.ExecuteTemplate(f, "base", data)
@@ -709,18 +737,16 @@ func copyStatic() error {
 	})
 }
 
-func take(articles []Article, n int) []Article {
-	if len(articles) < n {
-		return articles
+// take returns at most the first n items.
+func take[T any](items []T, n int) []T {
+	if len(items) < n {
+		return items
 	}
-	return articles[:n]
+	return items[:n]
 }
 
-func takeNews(news []NewsItem, n int) []NewsItem {
-	if len(news) < n {
-		return news
-	}
-	return news[:n]
+func warn(format string, args ...any) {
+	fmt.Fprintf(os.Stderr, "warning: "+format+"\n", args...)
 }
 
 func startServer(port string) {

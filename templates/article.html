@@ -1,20 +1,23 @@
-{{define "title"}}{{.Article.Title}} — {{.Site.Config.Title}}{{end}} {{define
-"content"}}
+{{define "title"}}{{.Article.Title}} — {{.Site.Config.Title}}{{end}}
+
+{{define "head"}}
+<script src="{{asset "progress.js"}}" defer></script>
+{{end}}
+
+{{define "content"}}
+<div class="read-progress" aria-hidden="true" hidden><div class="read-progress-fill"></div></div>
+
 <article class="article">
     <header class="article-header">
         <h1>{{.Article.Title}}</h1>
         <p class="article-meta">
-            <time datetime="{{.Article.Date}}"
-                >{{formatDate .Article.ParsedDate}}</time
-            >
+            <time datetime="{{.Article.Date}}">{{formatDate .Article.ParsedDate}}</time>
             <span class="meta-sep">·</span>
             <span>{{.Article.ReadMinutes}} min read</span>
         </p>
         {{if .Article.TagLinks}}
         <div class="tags">
-            {{range .Article.TagLinks}}<a class="tag" href="{{.URL}}"
-                >{{.Name}}</a
-            >{{end}}
+            {{range .Article.TagLinks}}<a class="tag" href="{{.URL}}">{{.Name}}</a>{{end}}
         </div>
         {{end}}
     </header>
@@ -32,6 +35,22 @@
 
     <div class="article-body prose">{{.Article.Content}}</div>
 </article>
+
+{{if .Site.XPEnabled}}
+<aside class="xp" data-xp-slug="{{.Article.Slug}}" hidden>
+    <div class="xp-prompt">
+        <p class="xp-label">Enjoyed this?</p>
+        <button type="button" class="xp-button">
+            <span class="xp-button-text">▲ +1 XP</span>
+        </button>
+        <span class="xp-given" aria-live="polite"></span>
+    </div>
+    <div class="xp-score">
+        <span class="xp-label">Score</span>
+        <span class="xp-score-line"><span class="xp-score-value">------</span><span class="xp-score-unit">XP</span></span>
+    </div>
+</aside>
+{{end}}
 
 <nav class="article-nav">
     <a href="/articles/">← Back to articles</a>

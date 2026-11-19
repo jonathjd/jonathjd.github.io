@@ -1,0 +1,21 @@
+{{/* Shared fragments. Each page template is parsed together with this file. */}}
+
+{{/* article-list renders a list of articles. Expects a []Article. */}}
+{{define "article-list"}}
+<ul class="article-list">
+    {{range .}}
+    <li class="article-item">
+        <div class="article-item-meta">
+            <time datetime="{{.Date}}">{{formatDate .ParsedDate}}</time>
+            <span class="xp-badge" data-xp-slug="{{.Slug}}" hidden></span>
+        </div>
+        <div>
+            <a href="{{.URL}}" class="article-title">{{.Title}}</a>
+            {{if .Description}}
+            <p class="article-desc">{{.Description}}</p>
+            {{end}}
+        </div>
+    </li>
+    {{end}}
+</ul>
+{{end}}

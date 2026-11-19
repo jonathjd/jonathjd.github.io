@@ -7,22 +7,21 @@
         <title>{{block "title" .}}{{.Site.Config.Title}}{{end}}</title>
         <meta name="description" content="{{.Site.Config.Description}}" />
         <meta name="author" content="{{.Site.Config.Author}}" />
-        <link
-            rel="alternate"
-            type="application/rss+xml"
-            title="RSS Feed"
-            href="/feed.xml"
-        />
+        <link rel="alternate" type="application/rss+xml" title="RSS Feed" href="/feed.xml" />
         <link rel="icon" type="image/png" href="/favicon.png" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
-            href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+            href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400..600;1,7..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=Silkscreen&display=swap"
             rel="stylesheet"
         />
-        <link rel="stylesheet" href="/style.css?v={{.Site.AssetVersion}}" />
+        <link rel="stylesheet" href="{{asset "style.css"}}" />
+        {{if .Site.XPEnabled}}
+        <script src="{{asset "xp.js"}}" defer></script>
+        {{end}}
+        {{block "head" .}}{{end}}
     </head>
-    <body>
+    <body{{if .Site.XPEnabled}} data-xp-ns="{{.Site.Config.XPNamespace}}"{{end}}>
         <nav class="nav">
             <a href="/" class="nav-brand">{{.Site.Config.Author}}</a>
             <div class="nav-links">

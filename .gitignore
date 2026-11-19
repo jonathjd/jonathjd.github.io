@@ -1,19 +1,14 @@
-# Binaries
-bin/
-*.exe
-*.exe~
-*.dll
-*.so
-*.dylib
+# Generated site (built by CI on deploy)
+output/
+
+# Generator binary (make binary)
+/build
 
 # Go
 *.test
 *.out
 go.work
 go.work.sum
-
-# Generated templ files
-*_templ.go
 
 # IDE
 .idea/
