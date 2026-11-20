@@ -1,12 +1,15 @@
 {{/* Shared fragments. Each page template is parsed together with this file. */}}
 
-{{/* article-list renders a list of articles. Expects a []Article. */}}
+{{/* article-list renders a list of articles.
+     Expects (dict "Articles" []Article "ShowCategory" bool). ShowCategory adds
+     a small category label, for lists that mix categories. */}}
 {{define "article-list"}}
 <ul class="article-list">
-    {{range .}}
+    {{range .Articles}}
     <li class="article-item">
         <div class="article-item-meta">
             <time datetime="{{.Date}}">{{formatDate .ParsedDate}}</time>
+            {{if $.ShowCategory}}<a class="article-cat" href="{{.Cat.URL}}">{{.Cat.Short}}</a>{{end}}
             <span class="xp-badge" data-xp-slug="{{.Slug}}" hidden></span>
         </div>
         <div>

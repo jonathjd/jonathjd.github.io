@@ -14,6 +14,8 @@
             <time datetime="{{.Article.Date}}">{{formatDate .Article.ParsedDate}}</time>
             <span class="meta-sep">·</span>
             <span>{{.Article.ReadMinutes}} min read</span>
+            <span class="meta-sep">·</span>
+            <a class="meta-cat" href="{{.Article.Cat.URL}}">{{.Article.Cat.Short}}</a>
         </p>
         {{if .Article.TagLinks}}
         <div class="tags">
@@ -53,6 +55,6 @@
 {{end}}
 
 <nav class="article-nav">
-    <a href="/articles/">← Back to articles</a>
+    <a href="{{.Article.Cat.URL}}">← Back to {{lower .Article.Cat.Name}}</a>
 </nav>
 {{end}}

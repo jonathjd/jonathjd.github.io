@@ -1,0 +1,14 @@
+{{define "title"}}{{.Category.Name}} — {{.Site.Config.Title}}{{end}}
+
+{{define "content"}}
+<section class="section">
+    <h1>{{.Category.Name}}</h1>
+    <a href="/tags/" class="more-link browse-tags">Browse by tag →</a>
+
+    {{if .Category.Articles}}
+    {{template "article-list" (dict "Articles" .Category.Articles)}}
+    {{else}}
+    <p class="empty-state">No writings yet.</p>
+    {{end}}
+</section>
+{{end}}

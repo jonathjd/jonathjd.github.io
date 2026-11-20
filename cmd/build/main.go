@@ -32,7 +32,9 @@ type Article struct {
 	Date        string        `yaml:"date"`
 	Description string        `yaml:"description"`
 	Tags        []string      `yaml:"tags"`
+	Category    string        `yaml:"category"` // "technical" (default) or "personal"
 	Draft       bool          `yaml:"draft"`
+	Cat         Category      `yaml:"-"`
 	Slug        string        `yaml:"-"`
 	Content     template.HTML `yaml:"-"`
 	ParsedDate  time.Time     `yaml:"-"`
@@ -100,12 +102,58 @@ type SiteConfig struct {
 // defaultXPNamespace is used when config.yaml doesn't set xp_namespace.
 const defaultXPNamespace = "jonathjd-github-io"
 
-type Site struct {
-	Config   SiteConfig
+// Category is a top-level grouping of writings, each with its own nav tab.
+type Category struct {
+	Slug     string
+	Short    string // e.g. "Technical"
+	Name     string // e.g. "Technical Writings"
+	URL      string
 	Articles []Article
-	News     []NewsItem
-	CV       CV
-	Tags     []Tag
+}
+
+// categoryDefs lists the writing categories in nav order. Articles without a
+// category frontmatter field fall into defaultCategory.
+var categoryDefs = []struct{ Slug, Short string }{
+	{"technical", "Technical"},
+	{"personal", "Personal"},
+}
+
+const defaultCategory = "technical"
+
+type Site struct {
+	Config     SiteConfig
+	Articles   []Article
+	Categories []Category
+	News       []NewsItem
+	CV         CV
+	Tags       []Tag
+}
+
+// category looks up a category by slug; empty means the default.
+func (s *Site) category(slug string) (Category, bool) {
+	slug = strings.ToLower(strings.TrimSpace(slug))
+	if slug == "" {
+		slug = defaultCategory
+	}
+	for _, c := range s.Categories {
+		if c.Slug == slug {
+			return c, true
+		}
+	}
+	return Category{}, false
+}
+
+func newCategories() []Category {
+	cats := make([]Category, 0, len(categoryDefs))
+	for _, d := range categoryDefs {
+		cats = append(cats, Category{
+			Slug:  d.Slug,
+			Short: d.Short,
+			Name:  d.Short + " Writings",
+			URL:   "/writings/" + d.Slug + "/",
+		})
+	}
+	return cats
 }
 
 // XPEnabled reports whether the XP widget should be rendered.
@@ -131,6 +179,7 @@ type RSSItem struct {
 	Title       string `xml:"title"`
 	Link        string `xml:"link"`
 	Description string `xml:"description"`
+	Category    string `xml:"category,omitempty"`
 	PubDate     string `xml:"pubDate"`
 }
 
@@ -156,7 +205,7 @@ func main() {
 }
 
 func build() error {
-	site := &Site{}
+	site := &Site{Categories: newCategories()}
 
 	// Load config
 	if err := loadConfig(site); err != nil {
@@ -176,11 +225,15 @@ func build() error {
 
 	// Must run before rendering: templates receive copies of the articles
 	buildTags(site)
+	buildCategories(site)
 
 	// Clean and create output directory
 	os.RemoveAll("output")
 	os.MkdirAll("output/articles", 0755)
 	os.MkdirAll("output/tags", 0755)
+	for _, c := range site.Categories {
+		os.MkdirAll("output/writings/"+c.Slug, 0755)
+	}
 
 	// Load templates
 	tmpl, err := loadTemplates()
@@ -195,8 +248,14 @@ func build() error {
 	if err := renderArticles(site, tmpl); err != nil {
 		return fmt.Errorf("rendering articles: %w", err)
 	}
-	if err := renderArticleList(site, tmpl); err != nil {
-		return fmt.Errorf("rendering article list: %w", err)
+	if err := renderWritings(site, tmpl); err != nil {
+		return fmt.Errorf("rendering writings: %w", err)
+	}
+	if err := renderCategories(site, tmpl); err != nil {
+		return fmt.Errorf("rendering categories: %w", err)
+	}
+	if err := renderRedirect("output/articles/index.html", "/writings/"); err != nil {
+		return fmt.Errorf("rendering /articles/ redirect: %w", err)
 	}
 	if err := renderTagPages(site, tmpl); err != nil {
 		return fmt.Errorf("rendering tag pages: %w", err)
@@ -279,6 +338,18 @@ func loadArticles(site *Site) error {
 		if article.ParsedDate.IsZero() {
 			warn("%s: unparseable date %q (want YYYY-MM-DD)", entry.Name(), article.Date)
 		}
+
+		cat, ok := site.category(article.Category)
+		if !ok {
+			var valid []string
+			for _, c := range site.Categories {
+				valid = append(valid, c.Slug)
+			}
+			return fmt.Errorf("%s: unknown category %q (want one of: %s)",
+				entry.Name(), article.Category, strings.Join(valid, ", "))
+		}
+		article.Category = cat.Slug
+		article.Cat = cat
 
 		article.Slug = strings.TrimSuffix(entry.Name(), ".md")
 		article.URL = "/articles/" + article.Slug + ".html"
@@ -446,6 +517,18 @@ func buildTags(site *Site) {
 	})
 }
 
+// buildCategories fills each category with its articles (newest first). Runs
+// after buildTags so the copies carry their tag links.
+func buildCategories(site *Site) {
+	for i := range site.Categories {
+		for _, article := range site.Articles {
+			if article.Category == site.Categories[i].Slug {
+				site.Categories[i].Articles = append(site.Categories[i].Articles, article)
+			}
+		}
+	}
+}
+
 func articlesWithTag(site *Site, slug string) []Article {
 	var out []Article
 	for _, article := range site.Articles {
@@ -515,19 +598,15 @@ func loadCV(site *Site) error {
 	return yaml.Unmarshal(data, &site.CV)
 }
 
-type Templates struct {
-	Index    *template.Template
-	Article  *template.Template
-	Articles *template.Template
-	CV       *template.Template
-	Tag      *template.Template
-	Tags     *template.Template
-}
+// Templates are keyed by page name; each is parsed with the shared templates.
+type Templates map[string]*template.Template
+
+var pageTemplates = []string{"index", "article", "writings", "category", "cv", "tag", "tags"}
 
 // Templates shared by every page.
 var sharedTemplates = []string{"templates/base.html", "templates/partials.html"}
 
-func loadTemplates() (*Templates, error) {
+func loadTemplates() (Templates, error) {
 	funcMap := template.FuncMap{
 		"asset": assetURL(),
 		"formatDate": func(t time.Time) string {
@@ -539,140 +618,123 @@ func loadTemplates() (*Templates, error) {
 		"year": func() int {
 			return time.Now().Year()
 		},
+		"lower": strings.ToLower,
+		// dict builds a map from key/value pairs, for passing several values
+		// into a partial: {{template "x" (dict "A" .A "B" true)}}
+		"dict": func(kv ...any) (map[string]any, error) {
+			if len(kv)%2 != 0 {
+				return nil, fmt.Errorf("dict: odd number of arguments")
+			}
+			m := make(map[string]any, len(kv)/2)
+			for i := 0; i < len(kv); i += 2 {
+				key, ok := kv[i].(string)
+				if !ok {
+					return nil, fmt.Errorf("dict: key %v is not a string", kv[i])
+				}
+				m[key] = kv[i+1]
+			}
+			return m, nil
+		},
 	}
 
-	t := &Templates{}
-	pages := []struct {
-		name string
-		dest **template.Template
-	}{
-		{"index", &t.Index},
-		{"article", &t.Article},
-		{"articles", &t.Articles},
-		{"cv", &t.CV},
-		{"tag", &t.Tag},
-		{"tags", &t.Tags},
-	}
-
-	for _, p := range pages {
-		files := append(append([]string{}, sharedTemplates...), "templates/"+p.name+".html")
+	t := Templates{}
+	for _, name := range pageTemplates {
+		files := append(append([]string{}, sharedTemplates...), "templates/"+name+".html")
 		parsed, err := template.New("").Funcs(funcMap).ParseFiles(files...)
 		if err != nil {
-			return nil, fmt.Errorf("%s: %w", p.name, err)
+			return nil, fmt.Errorf("%s: %w", name, err)
 		}
-		*p.dest = parsed
+		t[name] = parsed
 	}
-
 	return t, nil
 }
 
-func renderIndex(site *Site, tmpl *Templates) error {
-	f, err := os.Create("output/index.html")
+// page is the data passed to every template. Site and Section are always set;
+// Section names the nav tab to highlight (a category slug, "cv", ...).
+type page map[string]any
+
+func renderPage(tmpl Templates, name, path string, site *Site, section string, data page) error {
+	f, err := os.Create(path)
 	if err != nil {
 		return err
 	}
 	defer f.Close()
 
+	if data == nil {
+		data = page{}
+	}
+	data["Site"] = site
+	data["Section"] = section
+
+	return tmpl[name].ExecuteTemplate(f, "base", data)
+}
+
+func renderIndex(site *Site, tmpl Templates) error {
 	// Show only recent items on index
-	data := struct {
-		Site           *Site
-		RecentArticles []Article
-		RecentNews     []NewsItem
-	}{
-		Site:           site,
-		RecentArticles: take(site.Articles, 5),
-		RecentNews:     take(site.News, 5),
-	}
-
-	return tmpl.Index.ExecuteTemplate(f, "base", data)
+	return renderPage(tmpl, "index", "output/index.html", site, "home", page{
+		"RecentArticles": take(site.Articles, 5),
+		"RecentNews":     take(site.News, 5),
+	})
 }
 
-func renderArticles(site *Site, tmpl *Templates) error {
+func renderArticles(site *Site, tmpl Templates) error {
 	for _, article := range site.Articles {
-		f, err := os.Create(filepath.Join("output/articles", article.Slug+".html"))
-		if err != nil {
+		path := filepath.Join("output/articles", article.Slug+".html")
+		if err := renderPage(tmpl, "article", path, site, article.Category, page{"Article": article}); err != nil {
 			return err
 		}
-
-		data := struct {
-			Site    *Site
-			Article Article
-		}{site, article}
-
-		if err := tmpl.Article.ExecuteTemplate(f, "base", data); err != nil {
-			f.Close()
-			return err
-		}
-		f.Close()
 	}
 	return nil
 }
 
-func renderArticleList(site *Site, tmpl *Templates) error {
-	f, err := os.Create("output/articles/index.html")
-	if err != nil {
-		return err
-	}
-	defer f.Close()
-
-	data := struct {
-		Site     *Site
-		Articles []Article
-	}{site, site.Articles}
-
-	return tmpl.Articles.ExecuteTemplate(f, "base", data)
+// renderWritings renders /writings/, an overview of every category.
+func renderWritings(site *Site, tmpl Templates) error {
+	return renderPage(tmpl, "writings", "output/writings/index.html", site, "writings", nil)
 }
 
-func renderTagPages(site *Site, tmpl *Templates) error {
+func renderCategories(site *Site, tmpl Templates) error {
+	for _, c := range site.Categories {
+		path := filepath.Join("output/writings", c.Slug, "index.html")
+		if err := renderPage(tmpl, "category", path, site, c.Slug, page{"Category": c}); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// renderRedirect writes a tiny page that forwards an old URL to a new one.
+func renderRedirect(path, to string) error {
+	to = stdhtml.EscapeString(to)
+	return os.WriteFile(path, []byte(`<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Redirecting…</title>
+<link rel="canonical" href="`+to+`" />
+<meta http-equiv="refresh" content="0; url=`+to+`" />
+</head>
+<body><p><a href="`+to+`">`+to+`</a></p></body>
+</html>
+`), 0644)
+}
+
+func renderTagPages(site *Site, tmpl Templates) error {
 	for _, tag := range site.Tags {
-		f, err := os.Create(filepath.Join("output/tags", tag.Slug+".html"))
-		if err != nil {
+		path := filepath.Join("output/tags", tag.Slug+".html")
+		data := page{"Tag": tag, "Articles": articlesWithTag(site, tag.Slug)}
+		if err := renderPage(tmpl, "tag", path, site, "tags", data); err != nil {
 			return err
 		}
-
-		data := struct {
-			Site     *Site
-			Tag      Tag
-			Articles []Article
-		}{site, tag, articlesWithTag(site, tag.Slug)}
-
-		if err := tmpl.Tag.ExecuteTemplate(f, "base", data); err != nil {
-			f.Close()
-			return err
-		}
-		f.Close()
 	}
 	return nil
 }
 
-func renderTagIndex(site *Site, tmpl *Templates) error {
-	f, err := os.Create("output/tags/index.html")
-	if err != nil {
-		return err
-	}
-	defer f.Close()
-
-	data := struct {
-		Site *Site
-		Tags []Tag
-	}{site, site.Tags}
-
-	return tmpl.Tags.ExecuteTemplate(f, "base", data)
+func renderTagIndex(site *Site, tmpl Templates) error {
+	return renderPage(tmpl, "tags", "output/tags/index.html", site, "tags", page{"Tags": site.Tags})
 }
 
-func renderCV(site *Site, tmpl *Templates) error {
-	f, err := os.Create("output/cv.html")
-	if err != nil {
-		return err
-	}
-	defer f.Close()
-
-	data := struct {
-		Site *Site
-		CV   CV
-	}{site, site.CV}
-
-	return tmpl.CV.ExecuteTemplate(f, "base", data)
+func renderCV(site *Site, tmpl Templates) error {
+	return renderPage(tmpl, "cv", "output/cv.html", site, "cv", page{"CV": site.CV})
 }
 
 func renderRSS(site *Site) error {
@@ -682,6 +744,7 @@ func renderRSS(site *Site) error {
 			Title:       article.Title,
 			Link:        site.Config.BaseURL + article.URL,
 			Description: article.Description,
+			Category:    article.Cat.Name,
 			PubDate:     article.ParsedDate.Format(time.RFC1123Z),
 		})
 	}

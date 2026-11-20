@@ -25,8 +25,8 @@
         <nav class="nav">
             <a href="/" class="nav-brand">{{.Site.Config.Author}}</a>
             <div class="nav-links">
-                <a href="/articles/">Articles</a>
-                <a href="/cv.html">CV</a>
+                {{range .Site.Categories}}<a href="{{.URL}}"{{if eq $.Section .Slug}} class="is-active" aria-current="page"{{end}}>{{.Short}}<span class="nav-long"> Writings</span></a>
+                {{end}}<a href="/cv.html"{{if eq .Section "cv"}} class="is-active" aria-current="page"{{end}}>CV</a>
                 <a href="/feed.xml">RSS</a>
             </div>
         </nav>

@@ -1,0 +1,19 @@
+{{define "title"}}Writings — {{.Site.Config.Title}}{{end}}
+
+{{define "content"}}
+<section class="section writings-intro">
+    <h1>Writings</h1>
+    <a href="/tags/" class="more-link browse-tags">Browse by tag →</a>
+</section>
+
+{{range .Site.Categories}}
+<section class="section">
+    <h2><a href="{{.URL}}" class="section-link">{{.Name}}</a></h2>
+    {{if .Articles}}
+    {{template "article-list" (dict "Articles" .Articles)}}
+    {{else}}
+    <p class="empty-state">No writings yet.</p>
+    {{end}}
+</section>
+{{end}}
+{{end}}

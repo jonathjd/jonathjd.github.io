@@ -5,7 +5,7 @@
     <h1>Tagged “{{.Tag.Name}}”</h1>
     <p class="tag-count-line">{{.Tag.Count}} article{{if ne .Tag.Count 1}}s{{end}}</p>
 
-    {{template "article-list" .Articles}}
+    {{template "article-list" (dict "Articles" .Articles "ShowCategory" true)}}
 </section>
 
 <nav class="article-nav">

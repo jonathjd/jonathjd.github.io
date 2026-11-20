@@ -42,9 +42,9 @@
 
 {{if .RecentArticles}}
 <section class="section">
-    <h2>Recent Articles</h2>
-    {{template "article-list" .RecentArticles}}
-    <a href="/articles/" class="more-link">All articles →</a>
+    <h2>Recent Writings</h2>
+    {{template "article-list" (dict "Articles" .RecentArticles "ShowCategory" true)}}
+    <a href="/writings/" class="more-link">All writings →</a>
 </section>
 {{end}}
 {{end}}

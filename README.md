@@ -7,7 +7,7 @@ A minimal static site generator for a personal website: articles, news, and a CV
 ```
 ├── config.yaml           # Site configuration
 ├── content/
-│   ├── articles/         # Markdown articles with YAML frontmatter
+│   ├── articles/         # Markdown writings with YAML frontmatter
 │   ├── news.yaml         # News feed entries
 │   └── cv.yaml           # CV data
 ├── templates/            # HTML templates (partials.html holds shared fragments)
@@ -32,7 +32,7 @@ make serve
 make clean
 ```
 
-## Writing Articles
+## Writings
 
 Create a markdown file in `content/articles/` with YAML frontmatter:
 
@@ -42,6 +42,7 @@ title: "Your Article Title"
 date: "2024-01-15"
 description: "A brief description for listings and RSS."
 tags: ["research", "ml"]
+category: "technical"   # or "personal"; defaults to "technical"
 draft: false
 ---
 
@@ -49,6 +50,15 @@ Your content here. Supports **Markdown** formatting.
 ```
 
 Set `draft: true` to exclude from build. The filename (minus `.md`) becomes the URL slug, e.g. `/articles/your-file-name.html`.
+
+Writings are split into two categories, each with its own nav tab and page:
+
+| Category    | Page                   | Nav tab              |
+|-------------|------------------------|----------------------|
+| `technical` | `/writings/technical/` | Technical Writings   |
+| `personal`  | `/writings/personal/`  | Personal Writings    |
+
+`/writings/` shows both, and the home page's "Recent Writings" mixes them with a small category label. An unknown `category` value fails the build. Categories are defined in `categoryDefs` in `cmd/build/main.go`. Individual pieces keep their `/articles/<slug>.html` URLs, and the old `/articles/` list redirects to `/writings/`.
 
 ## News Feed
 
@@ -131,6 +141,7 @@ Run `make build` and copy the `output/` contents to your web server.
 - Markdown with GitHub Flavored Markdown extensions
 - Automatic RSS feed generation (`/feed.xml`), styled in the browser via `feed.xsl`
 - Collapsible table of contents on articles with 3+ headings
+- Technical and Personal writings, each with its own tab and page
 - Tag pages (`/tags/<tag>.html`) and a tag index (`/tags/`), generated from article frontmatter
 - Estimated reading time in the article header
 - Arcade-style XP for articles
