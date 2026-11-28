@@ -1,4 +1,3 @@
-
 ---
 
 title: "Infrastructure, Distributed Systems, and Programming"
