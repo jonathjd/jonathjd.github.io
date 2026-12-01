@@ -1,5 +1,4 @@
 ---
-
 title: "I simultaneously love and hate Python"
 date: "2026-11-28"
 description: "Python just isn't what it once was"

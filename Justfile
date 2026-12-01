@@ -1,5 +1,3 @@
-.PHONY: build serve clean install binary
-
 # Build the site
 build:
 	go run ./cmd/build
