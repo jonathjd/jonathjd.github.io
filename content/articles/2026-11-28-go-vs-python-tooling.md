@@ -3,7 +3,7 @@ title: "Contrasting Python and Go - tooling"
 date: "2026-11-28"
 description: "Setting up your development environment"
 tags: ["software", "programming", "python", "go", "tooling"]
-draft: true
+draft: false
 ---
 
 ![A wrench](/media/wrench-image.jpg)
