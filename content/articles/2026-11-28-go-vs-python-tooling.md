@@ -1,6 +1,6 @@
 ---
 title: "Contrasting Python and Go - tooling"
-date: "2026-11-28"
+date: "2026-12-01"
 description: "Setting up your development environment"
 tags: ["software", "programming", "python", "go", "tooling"]
 draft: false
