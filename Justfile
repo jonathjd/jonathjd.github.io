@@ -6,6 +6,10 @@ build:
 serve:
 	go run ./cmd/build -serve -port 8080
 
+# Stop the local server if it's running
+stop:
+	-lsof -ti :8080 | xargs kill
+
 # Clean output directory
 clean:
 	rm -rf output build

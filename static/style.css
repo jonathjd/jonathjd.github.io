@@ -753,6 +753,35 @@ a.tag:active {
     border-radius: 4px;
 }
 
+.prose figure.banner {
+    margin: 0 0 2rem;
+}
+
+.prose figure.banner img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 21 / 9;
+    max-height: 320px;
+    object-fit: cover;
+}
+
+.prose figure.banner figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--c-text-muted);
+    text-align: center;
+}
+
+.prose figure.inset {
+    margin: 0 auto 2rem;
+    max-width: 280px;
+}
+
+.prose figure.inset img {
+    display: block;
+    width: 100%;
+}
+
 .prose ul, .prose ol {
     padding-left: 1.5rem;
 }

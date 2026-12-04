@@ -6,7 +6,9 @@ tags: ["software", "programming", "python", "go", "tooling"]
 draft: false
 ---
 
-![A wrench](/media/wrench-image.jpg)
+<figure class="inset">
+  <img src="/media/wrench-image.jpg" alt="A wrench" />
+</figure>
 
 As I discussed in a previous [article](https://jonathjd.github.io/articles/2026-10-19-learning-architecture.html) I will be going through *Learning Go: An Idiomatic Approach to Real-World Go Programming* by [Jon Bodner](https://a.co/d/0gWDSMoE) and along the way I will be comparing with modern Python. First, up is setting up your development environment.
 

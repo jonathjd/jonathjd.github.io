@@ -1,10 +1,15 @@
 ---
 title: "Contrasting Python and Go - types"
-date: "2026-12-01"
+date: "2026-12-04"
 description: "Rambling about types for a bit"
 tags: ["software", "programming", "python", "go", "types"]
 draft: false
 ---
+
+<figure class="banner">
+  <img src="/media/galaxy-banner.jpg" alt="Blue and white starry night sky" />
+  <figcaption>Photo by <a href="https://unsplash.com/@felix_mittermeier?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Felix Mittermeier</a> on <a href="https://unsplash.com/photos/blue-and-white-starry-night-sky-6WZQkGI3V4s?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Unsplash</a></figcaption>
+</figure>
 
 ## A (very) short breakdown of types
 
