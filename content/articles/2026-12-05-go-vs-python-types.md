@@ -13,7 +13,7 @@ draft: false
 
 ## A (very) short breakdown of types
 
-If you are like me and got into programming from a non-traditional background, you probably took a lot of things at face value. When you were told the definition of some computer science topic and it probably sounded too abstract to fully grasp. Pulling from the paper *On Understanding Types, Data Abstraction, and Polymorphism* by Luca Cardelli, I will attempt to give some semblance of what a type is and how the type system in Go differs from that of Python.
+If you are like me and got into programming from a non-traditional background, you probably took a lot of things at face value. When you were told the definition of some computer science topic and it probably sounded too abstract to fully grasp. Pulling from the paper [*On Understanding Types, Data Abstraction, and Polymorphism*](https://lucacardelli.name/papers/onunderstanding.a4.pdf) by Luca Cardelli, I will attempt to give some semblance of what a type is and how the type system in Go differs from that of Python.
 
 > "Types arise informally in any domain to categorize objects according to their usage and behavior."
 
