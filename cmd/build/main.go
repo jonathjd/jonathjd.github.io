@@ -683,7 +683,7 @@ func renderPage(tmpl Templates, name, path string, site *Site, section string, d
 func renderIndex(site *Site, tmpl Templates) error {
 	// Show only recent items on index
 	return renderPage(tmpl, "index", "output/index.html", site, "home", page{
-		"RecentArticles": take(site.Articles, 5),
+		"RecentArticles": take(site.Articles, 2),
 		"RecentNews":     take(site.News, 5),
 	})
 }
