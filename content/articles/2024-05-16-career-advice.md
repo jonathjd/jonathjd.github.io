@@ -4,10 +4,11 @@ date: "2024-05-14"
 description: "Helpful tips that have helped me in my career"
 tags: ["data-science", "bioinformatics", "code"]
 category: "personal"
-draft: true
+draft: false
 ---
 
 # Intro
+
 I'm still fresh into my career, don't get me wrong. I have a lot of growing and learning to do. More lessons to learn and people to meet. However, I have been blessed to have had some phenomenal mentors over the last 10 years who have really poured into me. Internationally recognized athletic coaches, brilliant professors, and amazing managers who have all for some reason taken a liking to me and given me some fantastic advice and guidance. I hope this pays it forward a little bit. Below are some tips that have helped me in school as well as in my professional career. They aren't in any particular order and they aren't super fleshed out, but I'd be happy to go into a particular topic in more detail should there be a demand. Hopefully you find some of it relevant and useful!
 
 <hr>
@@ -74,25 +75,30 @@ I don't know if I would recommend paid courses like Coursera, Udemy, or Skillsha
 
 - Read books.
 
-Technical books are such a fantastic resource. I would recommend *An Introduction to Statistical Learning with Python* by Gareth James, Daniela Witten, Trevor Hastie, and Rob Tibshirani. *Elements of Statistical Learning* by Trevor Hastie, Robert Tibshirani, Jerome Friedman. *The 100 page Machine Learning Book* by Andriy Burkov. *Beyond the Basic Stuff with Python: Best Practices for Writing Clean Code* by Al Sweigart. These are sure to get you on the right track. Read them and write about them if possible!
+Technical books are such a fantastic resource. I would recommend _An Introduction to Statistical Learning with Python_ by Gareth James, Daniela Witten, Trevor Hastie, and Rob Tibshirani. _Elements of Statistical Learning_ by Trevor Hastie, Robert Tibshirani, Jerome Friedman. _The 100 page Machine Learning Book_ by Andriy Burkov. _Beyond the Basic Stuff with Python: Best Practices for Writing Clean Code_ by Al Sweigart. These are sure to get you on the right track. Read them and write about them if possible!
 
 # Evergreen advice
 
 ## Always do your best
+
 This hopefully goes without saying, but you should always, always, _always_ do the best work that you possibly can. If it has your name even associated with it, you should strive for it to be the best work you can possibly produce. It may not be correct or it may have missed the mark, but shortcomings in technical skills can be taught and overcame. A lack of effort is something that will put off managers, peers, and everyone you work with and will ultimately be your downfall. Produce your best work even if you don't think you are working on a project that is propelling you towards where you want to be, or working with tools you think are in demand. The industry is very small and word can get around quickly if you produce good work (and bad).
 
 ## Say I don't know with confidence
+
 One of the best skills I learned in my graduate program was how to say I don't know with tact. This has helped in so many different occasions and it helps others know that although you may not be familiar with a particular tool, software, or skill, you are competent enough to learn it. I have no problem saying I don't know in my role or in interviews because I am very confident in my ability to pick up new skills quickly. If you've been in this field of Data Science/Bioinformatics even for a little while you will quickly hone the skills that make you great at learning new things and develop that confidence as well.
 
 > Of course just like in any field, some people can be quite arrogant. I've had encounters with hiring managers, recruiters, and peers that make you feel dumb for saying I don't know. However, in my experience without exception the smartest people in this field have been the **most** charitable and willing to teach.
 
-## Be okay with not understanding!
+## Be okay with not understanding
+
 In a similar vein to the last point, it's okay if you don't understand a concept! The subjects we frequent are amongst the most difficult to understand in the world. Linear Algebra is by no means easy and neither is probability, calculus, software development, or machine learning. Each one of these subjects has a concept that you will inevitably not understand immediately and that's okay. That means you're learning and pushing yourself! I remember the first time I learned about Docker. For the life of me I could not understand what exactly the technology was doing or why it was necessary. Is it a virtual machine? A virtual environment? What is a container? I was very confused for a _long_ time, until one day I got a Raspberry Pi in and wanted to deploy an app on it and was wondering if the app would still work on the Pi OS like it did on my machine. Cue large cartoon light bulb appearing over my head. That's just to say these things take time. Just stay consistent and let the neurons find their way to each other so those synapses can fire.
 
 ## Be kind and friendly
+
 You don't have to be an extroverted social butterfly, just be friendly when you interact with people. I am actually **quite** introverted. I like reading. Writing. Watching movies with my wife. Playing with my cat. Maybe enjoying a glass of wine or whiskey. I'm not a very social person in the least, but that likely won't bode well long term. While you certainly can get away with being an anti-social hermit who is kind of rude and arrogant, you have to be _very_ technically proficient to do so. And by very technically proficient I mean the best in the world at what you do. Unfortunately, I do not rank amongst that class and have to get people to like working with me a bit to keep me around. You probably do too. More concretely that means when talking to somebody learn small talk. Talk about the weather, ask how their morning is going. Ask if their dog still has that cone around their neck. Honestly anything at all. The conversations will eventually grow.
 
 ## Don't talk bad about people
+
 I have had recruiters and hiring managers ghost me after giving me their word they would reach back out. I've had bad interview experiences (really bad). I've had very _very_ bad managers, professors, and coworkers. I'm sure most of us have. It's not great to just go around dragging their name through the mud. Just move on.
 
 > That doesn't mean that if asked about certain situations you should beat around the bush. You should be able to give a clear and honest account of any negative experiences you've had should somebody ask and should it be prudent to discuss. Just make sure it's charitable.

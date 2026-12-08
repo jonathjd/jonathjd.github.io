@@ -4,7 +4,7 @@ date: "2024-06-26"
 description: "How I find batch effects in datasets"
 tags: ["data-science", "bioinformatics", "code"]
 category: "technical"
-draft: true
+draft: false
 ---
 
 # Intro
@@ -22,6 +22,7 @@ Trust me when I say that I have been in my fair share of meetings filled with aw
 ![vader peer review](/media/legacy/vader_peer_review.jpg)
 
 # Begin with the end in mind
+
 The best offense is a great defense, and by defense, I mean a great study design. A well-crafted study design will ensure that technical variation is minimized while biological variation between treatment groups is maximized. All good studies usually have a couple of things in common:
 
 - **A solid sample size**: I know samples are precious and expensive, but the more samples you can commit to your study, the more likely you are to observe a difference between your treatment groups. While it certainly depends on the assay you're going to run, you can conduct a power analysis that can give you a ballpark idea of the number of samples you should commit. However, in general, the more, the better. Even if you had unlimited samples, the cost of sequencing them is still a factor to consider. That's why another important aspect of your study design is the treatment groups.
@@ -51,6 +52,7 @@ Let's tackle these one at a time.
 In my opinion, you have to adopt the mindset of looking for a diamond in a pile of dirt (or perhaps a lump of coal in a pile of dirt?). Your dataset contains information that will shed light on its quality, regardless of the type of data you're analyzing. Most people want a variable or metric that indicates whether their dataset is good or bad, and I don't necessarily think this is a bad thing. However, relying solely on such metrics can become a crutch. Your dataset, with all its variables, has a "shape" in a real sense. That "shape" is what we can "model." A QC variable or metric is fine to look at, but you should be confident that, given a blank matrix of 12 rows and 25,000 columns, you'll be able to extract some information from it. For the example walkthrough, I will be using a bulk RNAseq dataset from the [Gene Expression Omnibus (GEO)](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE252251). I duplicated the dataset, added some noise, and then concatenated them together, resulting in 32 samples in "duplicate" and 2 "batches."
 
 ## Principal Components Analysis
+
 Let's assume we've been tasked with answering question 1 from a scientist in our lab, our PI, the president, or whoever. I always begin with the raw, unnormalized count matrix and dimensionality reduction techniques. I start with the raw count matrix because that is often what researchers start with. The number of times I've heard a researcher state that they just want the raw data with no normalization applied is fairly high, so it's often a good bet that is what they analyzed and where they found this "batch effect." I begin with dimensionality reduction because it gives me an idea of the **"global"** variance in a dataset. Normally, this technique is **Principal Component Analysis (PCA)** because it preserves the relationships between clusters, unlike t-SNE.
 
 > If you need a review of dimensionality reduction techniques—one of the coolest matrix transformations you can do—go [here](https://jonathjd.github.io/blog/2024/dimensionality-reduction/).
@@ -70,6 +72,7 @@ That's only from one step of normalizing the data. Most software packages (if no
 Now, did the separation between batches go away? No, it's still noticeable, but DESeq2 and Generalized Linear Models are fairly robust to these types of differences and can control for them by adding a batch covariate into the model design. This covariate accounts for the technical variability introduced by the batch effect and reduces the impact on the results. To add some more confidence to our dataset, because we used PCA to reduce our dataset to principal components, the global structure of our dataset is preserved and we can make inferences based on the relative distance between individual points. In other words, because the batch affected samples are closer to the other replicates than they are to samples of different treatment conditions, we can assume the technical variance is not confounding the dataset too much.
 
 ## Concordance Plots
+
 Some researchers aren't extremely comfortable with PCA plots and that's completely ok. There are other ways we can visualize the variance within a dataset. Another way is by calculating Lin's Concordance Correlation Coefficient (CCC) as well as Pearson's Correlation Coefficient (r) and plotting the agreement between replicate samples using concordance plots. While I do think it's beneficial to still calculate Pearson r between replicates **I always opt for Lin's CCC as my measure of agreement**. Two samples could be perfectly correlated even if the values for each gene in sample 2 are all increased by 900+ counts. This would still be an egregious batch effect which Pearson r would miss but Lin's CCC would reflect.
 
 ![concordance grid](/media/legacy/concordance_grid.png)
@@ -77,6 +80,7 @@ Some researchers aren't extremely comfortable with PCA plots and that's complete
 The middle red line is the line of identity and each data point is a gene. Each replicate sample is from a batch. Ideally, if you are measuring the same thing (sample1 vs sample2) they should have the same value for each gene. Two samples that are in perfect agreement would fall perfectly on the red line and have a Lin's CCC and Pearson r of 1.0. We could do things like report the median value for Lin's CCC to get an idea of the concordance between batches or we could note any pairs that may be problematic.
 
 ## Distribution plots
+
 While the concordance plot can tell us the agreement between genes, it's difficult to get an idea of the central tendency or distribution. We can use boxplots to get this information.
 
 ![boxenplot](/media/legacy/boxenplot.png)
@@ -94,6 +98,7 @@ As I'm sure you can tell my commentary gets less and less because I essentially 
 <hr>
 
 # Conclusion
+
 I know some of my colleagues with a more critical eye might say my approach is a little hand wavy, and it is! Would this be good enough for a late stage clinical drug evaluation with millions of dollars on the line? No, probably not. But 1. if a company is seeing something like this at that stage they probably have bigger issues and 2. most of the researchers I work with aren't working with a study of that kind of scale. That doesn't mean that they shouldn't get fantastic treatment, but one has to weigh the speed at which results are delivered with the confidence you are giving to the researcher that their study will still yield good results. As I said in the beginning all studies have technical variation or "batch effects" and that's ok.
 
 In all honesty I was not expecting this article to be this long and to only have gotten about half way! We still haven't gotten into estimating batch effect size or removing batch effects from datasets, but that is up next!

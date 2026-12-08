@@ -4,7 +4,7 @@ date: "2024-03-26"
 description: "Build a bioinformatics pipeline with popular tools like WDL and Docker"
 tags: ["technical", "data", "programming"]
 category: "technical"
-draft: true
+draft: false
 ---
 
 # Intro
@@ -19,11 +19,11 @@ And the truth is, the term "pipeline" _is_ really vague. People use it to mean m
 
 Wrote a script in Python that scrapes job postings, cleans them, and saves them in a csv file?
 
-*Pipeline❗️*
+_Pipeline❗️_
 
 Wrote a program that uses Airflow to ingest web server logs in a Postgres database?
 
-*Pipeline❗️*
+_Pipeline❗️_
 
 Add on additional letters like ETL (extract, transform, load), ELT (extract, load, transform) and BLT (bacon, lettuce, tomato) pipelines and it really starts to get confusing.
 
@@ -81,11 +81,12 @@ It might be helpful to check out this [article](https://jonathjd.github.io/blog/
 To begin, let's set up our development environment using `pip`. The only dependency we will need is `miniwdl` which will allow us to run our WDL workflow.
 
 ```bash
-$ python -m venv .wdl_env
-$ source .wdl_env/bin/activate  
-$ pip install miniwdl
-$ pip freeze > requirements.txt  
+python -m venv .wdl_env
+source .wdl_env/bin/activate  
+pip install miniwdl
+pip freeze > requirements.txt  
 ```
+
 Now, we'll set up our Dockerfile to containerize our pipeline.
 
 # Dockerfile
@@ -101,10 +102,11 @@ COPY . /app
 
 RUN pip install --no-cache-dir -r requirements.txt
 ```
+
 Now we need to create the image the container will be built from.
 
 ```bash
-$ docker build -t jonathjd/mywdl_image1:v1 .
+docker build -t jonathjd/mywdl_image1:v1 .
 ```
 
 Now let's write our script to parse the fastq file with Python!
@@ -116,6 +118,7 @@ We are going to use the script we previously created [here](https://jonathjd.git
 - We are going to parse a compressed fastq file.
 
 **Old logic**
+
 ```python
 def parse_fastq(input_fastq):
     with open(input_fastq, "r") as input_handle:
@@ -126,6 +129,7 @@ def parse_fastq(input_fastq):
 ```
 
 **New Logic**
+
 ```python
 import sys
 import csv
@@ -149,6 +153,7 @@ def parse_fastq(input_fastq):
 - We are going to write out the base quality scores to a **csv file** instead of printing them to the screen.
 
 **Old logic**
+
 ```python
 def main():
     sum_scores = []
@@ -176,6 +181,7 @@ def main():
 ```
 
 **New Logic**
+
 ```python
 def write_base_qualities_to_csv(average_quality, csv_output):
 
@@ -212,12 +218,14 @@ def main(fastq_file, csv_output):
 - We are going to accept the path to the compressed fastq file and the csv file as input arguments.
 
 **Old logic**
+
 ```python
 if __name__ == "__main__":
     main()
 ```
 
 **New Logic**
+
 ```python
 if __name__ == "__main__":
     fastq_file, csv_output = sys.argv[1], sys.argv[2]
@@ -340,13 +348,13 @@ workflow CalculateBaseQualityWorkflow {
 That's it! Now before we run our workflow, we can check our wdl script for syntax errors using-
 
 ```bash
-$ miniwdl check parse_fastq.wdl
+miniwdl check parse_fastq.wdl
 ```
 
 If we wanted to see what inputs we need to run our script we can see that with-
 
 ```bash
-$ miniwdl run parse_fastq.wdl    
+miniwdl run parse_fastq.wdl    
 ```
 
 To run our workflow, we run the `miniwdl run` command along with the input arguments separated with back slashes.
@@ -364,7 +372,7 @@ Now you should see your base quality scores output to the out folder at this pat
 
 And that's it! We just wrote our first bioinformatics pipeline. Hopefully we can build on this in projects to come.
 
-For the full script head over to my GitHub repo [here](https://github.com/jonathjd/thirty_projects). 
+For the full script head over to my GitHub repo [here](https://github.com/jonathjd/thirty_projects).
 
 Project 5 ✅
 

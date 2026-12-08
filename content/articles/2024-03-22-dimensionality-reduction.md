@@ -4,7 +4,7 @@ date: "2024-03-22"
 description: "Comparing dimensionality reduction techniques for visualizing microarray data"
 tags: ["technical", "data", "bioinformatics"]
 category: "technical"
-draft: true
+draft: false
 ---
 
 # Intro
@@ -63,7 +63,7 @@ Since there is only one feature, we can easily visualize our dataset on a number
 
 ![number line](/media/legacy/number_line.png)
 
-What if we added a second feature, for example weight? 
+What if we added a second feature, for example weight?
 
 | Name | Height (in) | Weight (lbs) |
 | ---- | ----------- | ------------ |
@@ -86,7 +86,7 @@ Let's dive into the 2 techniques.
 
 # Principal Component Analysis (PCA)
 
-When we reduce our dataset using PCA we are essentially looking at the direction of our data and capturing the directions with the most variance into what are called **principal components**. 
+When we reduce our dataset using PCA we are essentially looking at the direction of our data and capturing the directions with the most variance into what are called **principal components**.
 
 PCA identifies _linear_ relationships as well as the _global_ structure.
 
@@ -110,6 +110,7 @@ sns.scatterplot(data=pca_df,
                 hue='SampleType', 
                 linewidth=0.5)
 ```
+
 ![pca vis](/media/legacy/pca_vis.png)
 
 Because PCA preserves the global structure of the data we can make inferences about the data based on the relative distance between individual points. Meaning, we can say that because the patient samples are closer to calibrators when measured on principal component one (x-axis), they are more similar to each other than to the buffer samples.
@@ -144,16 +145,17 @@ sns.scatterplot(data=tsne_df,
 
 ![tsne vis](/media/legacy/tsne_vis.png)
 
-We can see that t-SNE also picked up on the three separate clusters and their *local* relationship (how close each point is to other points within its cluster), but these clusters are more or less equidistant from each other.
+We can see that t-SNE also picked up on the three separate clusters and their _local_ relationship (how close each point is to other points within its cluster), but these clusters are more or less equidistant from each other.
 
 Now, each technique has a myriad of other applications that one would need to consider when deciding which to use but in general-
 
-If you want to get an idea of the global structure of your data you should use PCA. 
+If you want to get an idea of the global structure of your data you should use PCA.
 
 If you have more complex, non-linear patterns and want to retain the local structure of your data, use t-SNE.
 
 ## Outro
-I tried my best to keep this one brief yet informative. This topic is extremely tough to boil down into a couple of bullet points, but I tried my best. I very likely will do a follow-up going into each one in more detail. Stay tuned! 
+
+I tried my best to keep this one brief yet informative. This topic is extremely tough to boil down into a couple of bullet points, but I tried my best. I very likely will do a follow-up going into each one in more detail. Stay tuned!
 
 You can find the code for this in my GitHub repo [here](https://github.com/jonathjd/thirty_projects) and you can find the microarray data [here](https://github.com/SomaLogic/SomaLogic-Data).
 

@@ -4,22 +4,22 @@ date: "2024-03-23"
 description: "Performing operations on vectors and matrices using Go"
 tags: ["technical", "data", "programming"]
 category: "technical"
-draft: true
+draft: false
 ---
 
 # Intro
 
 My first programming language was Python which is what I use every day for work.
 
-My second was C++ and I liked it more than Python. The analogy I always use is C++ feels like I'm driving a nice, reliable, fuel efficient honda civic and Python feels like a Lamborghini, cool, sleek, and stylish, but much more difficult to handle. 
+My second was C++ and I liked it more than Python. The analogy I always use is C++ feels like I'm driving a nice, reliable, fuel efficient honda civic and Python feels like a Lamborghini, cool, sleek, and stylish, but much more difficult to handle.
 
 I say that because languages like C++ are more verbose and force you to explicitly type out what you want to do and how you are going to do it, so you gotta go a little slower to make it work.
 
 Python abstracts a lot of that away so you can write code faster, but sometimes it can be overwhelming because so much is taken care of "under the hood".
 
-That's why I'm going to _Go_ with a compromise. 
+That's why I'm going to _Go_ with a compromise.
 
-For today's project we will be using **Go 🎉**! 
+For today's project we will be using **Go 🎉**!
 
 It's not quite as verbose as C++, but doesn't abstract as much away as Python. Plus it looks cool so why not?
 
@@ -31,12 +31,12 @@ Let's get started 😎
 
 ![prog banner](/media/legacy/prog_banner.jpg)
 
-The great thing about Go, is that it is SUPER easy to install and get going with. To install head over to https://go.dev/dl/ and install the version that matches your machine.
+The great thing about Go, is that it is SUPER easy to install and get going with. To install head over to <https://go.dev/dl/> and install the version that matches your machine.
 
 Then type the following in your terminal
 
 ```bash
-$ go version
+go version
 ```
 
 If your Go version was printed, you're good to _Go_!
@@ -53,7 +53,7 @@ package main
 import "fmt"
 
 func main() {
-	fmt.Println("Let's do some math!")
+ fmt.Println("Let's do some math!")
 }
 ```
 
@@ -68,13 +68,13 @@ Go is what is called a **compiled language** meaning that first the computer com
 To compile the program we can run-
 
 ```bash
-$ go build linear_algebra.go  
+go build linear_algebra.go  
 ```
 
 Then to execute it, we run-
 
 ```bash
-$ ./linear_algebra
+./linear_algebra
 ```
 
 Nice, now let's do some math.
@@ -116,29 +116,29 @@ import "fmt"
 
 func main() {
 
-	fmt.Println("Let's do some math!")
+ fmt.Println("Let's do some math!")
 
-	var x int16 = 5
-	var y int16 = 10
+ var x int16 = 5
+ var y int16 = 10
 
-	fmt.Println("Value of x:", x)
-	fmt.Println("Value of y:", y)
+ fmt.Println("Value of x:", x)
+ fmt.Println("Value of y:", y)
 
-	// addition
-	var addition int16 = (x + y)
-	fmt.Println("x + y =", addition)
+ // addition
+ var addition int16 = (x + y)
+ fmt.Println("x + y =", addition)
 
-	// subtraction
-	var subtraction int16 = (x - y)
-	fmt.Println("x - y =", subtraction)
+ // subtraction
+ var subtraction int16 = (x - y)
+ fmt.Println("x - y =", subtraction)
 
-	// division
-	var division float32 = (float32(x) / float32(y))
-	fmt.Println("x / y =", division)
+ // division
+ var division float32 = (float32(x) / float32(y))
+ fmt.Println("x / y =", division)
 
-	// multiplication
-	var multiplication int16 = (x * y)
-	fmt.Println("x * y =", multiplication)
+ // multiplication
+ var multiplication int16 = (x * y)
+ fmt.Println("x * y =", multiplication)
 
 }
 ```
@@ -149,7 +149,7 @@ This was pretty easy, let's move on to vectors and matrices.
 
 # Linear combinations and calculating the Hadamard and dot product of vectors
 
-First, let's define our vectors *x* and *y*.
+First, let's define our vectors _x_ and _y_.
 
 ```go
 var xArray = [5]float32{1.0, 2.0, 3.0, 4.0, 5.0}
@@ -197,6 +197,7 @@ for i := 0; i < len(xArray); i++ {
 }
 fmt.Println("x - y =", arraySubtraction)
 ```
+
 > Technically, you cannot perform division on vectors or matrices. So instead we will calculate the Hadamard and dot product
 
 ### Hadamard Product
@@ -230,6 +231,7 @@ for i := 0; i < len(xArray); i++ {
 }
 fmt.Println("x * y =", dotProduct)
 ```
+
 Finally, let's multiply two matrices!
 
 # Multiplying matrices
@@ -238,7 +240,7 @@ Finally, let's multiply two matrices!
 
 Adding and subtracting matrices are fairly straightforward, so we will focus on multiplying matrices.
 
-Multiplying matrices is not the same as multiplying each corresponding element together, as that would return the Hadamard product that we calculated earlier. 
+Multiplying matrices is not the same as multiplying each corresponding element together, as that would return the Hadamard product that we calculated earlier.
 
 To multiply two matrices, the element in the i<sup>th</sup> row and j<sup>th</sup> column of the resulting matrix is obtained by taking the dot product of the i<sup>th</sup> row of the first matrix with the j<sup>th</sup> column of the second matrix. Here is the equation-
 
@@ -280,11 +282,11 @@ The first Loop (i loop) iterates over each row of **aMatrix**.
 
 The second Loop (j loop) iterates over each column of bMatrix. Because both matrices are 2x2, it does not matter if we use `len(aMatrix)` or `len(bMatrix)`
 
-The third Loop (k loop) iterates over each element within the current row of aMatrix and the current column of bMatrix. This loop performs the multiplication of elements and their accumulation. 
+The third Loop (k loop) iterates over each element within the current row of aMatrix and the current column of bMatrix. This loop performs the multiplication of elements and their accumulation.
 
 The variable k represents the position within the row of aMatrix and the column of bMatrix being multiplied together.
 
-`matrixMultiplication[i][j] += aMatrix[i][k] * bMatrix[k][j]` performs the matrix multiplication. 
+`matrixMultiplication[i][j] += aMatrix[i][k] * bMatrix[k][j]` performs the matrix multiplication.
 
 For each position (i, j) in the resulting matrix, it accumulates the product of the k<sup>th</sup> element of the ith row of aMatrix and the k<sup>th</sup> element of the j<sup>th</sup> column of bMatrix.
 
@@ -293,11 +295,12 @@ For each position (i, j) in the resulting matrix, it accumulates the product of 
 Now let's run our program!
 
 ```bash
-$ go build linear_algebra.go
-$ ./linear_algebra
+go build linear_algebra.go
+./linear_algebra
 ```
 
 ## Outro
+
 And that's it! We just learned a bit of Go, as well as performed some matrix operations at the same time. Later we'll build on this and calculate the determinant, perform singular value decomposition, and more all in Go!
 
 You can find the code for this in my GitHub repo [here](https://github.com/jonathjd/thirty_projects).
