@@ -4,18 +4,21 @@ date: "2024-01-20"
 description: "Imputing college tuition prices using sklearn"
 tags: ["technical", "software", "data", "code"]
 category: "technical"
-draft: true
+draft: false
 ---
 
 ## Overview
+
 ![grad](/media/legacy/grad.png)
 
-College is expensive, and only getting more expensive year after year. Whether the investment is worthwhile from a financial standpoint is a discussion for another day. What I do want to address is the issue of price transparency in higher education, which is problematic at best. The *reason* why price transparency isn't the best is a question I don't have the answer to. 
+College is expensive, and only getting more expensive year after year. Whether the investment is worthwhile from a financial standpoint is a discussion for another day. What I do want to address is the issue of price transparency in higher education, which is problematic at best. The *reason* why price transparency isn't the best is a question I don't have the answer to.
 
 ## College Scorecard
-If you haven't heard of the college scorecard, you aren't alone. The College Scorecard dataset is a comprehensive and publicly available dataset provided by the U.S. Department of Education. It contains information about various colleges and universities in the United States and is designed to help students and their families make informed decisions about higher education. Now in all fairness, the U.S. Department of Education has made these data more accessible via a web tool at https://collegescorecard.ed.gov/ where you can query the data more effectively.
+
+If you haven't heard of the college scorecard, you aren't alone. The College Scorecard dataset is a comprehensive and publicly available dataset provided by the U.S. Department of Education. It contains information about various colleges and universities in the United States and is designed to help students and their families make informed decisions about higher education. Now in all fairness, the U.S. Department of Education has made these data more accessible via a web tool at <https://collegescorecard.ed.gov/> where you can query the data more effectively.
 
 **Some of the data available in this dataset are as follows:**
+
 - Admission statistics
 - Graduation rates
 - Median earnings of graduates
@@ -24,26 +27,32 @@ If you haven't heard of the college scorecard, you aren't alone. The College Sco
 - Institutional characteristics
 
 ## Data Imputation
+
 Although this dataset is large and very comprehensive, there is a lot of missing data. Ideally, all universities would share the cost of attendance, but that isn't always the case. In this project we are going to try to impute missing values via 4 different methods:
 
 ### Linear Regression
+
 Linear regression imputation is fairly straightforward. It involves predicting missing values by fitting a linear model to the observed data. This model estimates the relationship between the variable with missing values and other relevant variables in the dataset.
 
 ### Bayesian Ridge Regression
+
 Bayesian ridge regression is similar to linear regression imputation. This technique incorporates a Bayesian approach and considers the uncertainty in the model parameters by assigning prior distributions. This approach is hopefully going to be particularly useful with dealing with the multicollinearity we see in our dataset. This model estimates the posterior distribution of the missing values, providing a range of plausible imputed values along with their probabilities. For the sake of simplicity we won't get into the probability of each imputed value and just take the value with the highest probability.
 
 ### Random Forest Regression
+
 Random forest regression uses an ensemble of decision trees to predict the missing values. Random forest models are robust and can handle non-linear relationships, interactions between variables, and multicollinearity among variables as well. Multiple decision trees are trained on the observed data, and the missing values are predicted by aggregating the predictions from individual trees.
 
 ### K Nearest Neighbor Regression
+
 KNN imputation involves predicting missing values by considering the values of their k-nearest neighbors in the observed data. It's based on the idea that similar instances have similar values for the variable of interest.
 For each missing value, the algorithm identifies the k-nearest neighbors in the observed data and averages their values to impute the missing value. I am going to leave k at 5 for this demonstration, but I would imagine there is a hyper-parameter tuning technique that we can explore after this initial dive.
 
 ## About The Data
+
 If you would like to see the results of the analysis, scroll down to the *"First Try"* section. Below I am going to describe each field in the college scorecard that I will be using for this analysis:
 
 - **COSTT4_A**
-The average annual total cost of attendance, including tuition and fees, books and supplies, and living expenses for all full-time, first-time, degree/certificate-seeking undergraduates who receive Title IV aid. For academic-year institutions, average cost of attendance represents an average of all programs and includes only full-time, first-time, degree/certificate-seeking undergraduates who first enrolled in the fall term. For non-academic-year institutions (program or continuous enrollment), average cost of attendance represents the program with the largest enrollment at the institution, and it includes full-time, first-time, degree/certificate-seeking undergraduates who first enrolled at any time during the academic year. For programs less than 1 year in length, this represents the cost for the full program. 
+The average annual total cost of attendance, including tuition and fees, books and supplies, and living expenses for all full-time, first-time, degree/certificate-seeking undergraduates who receive Title IV aid. For academic-year institutions, average cost of attendance represents an average of all programs and includes only full-time, first-time, degree/certificate-seeking undergraduates who first enrolled in the fall term. For non-academic-year institutions (program or continuous enrollment), average cost of attendance represents the program with the largest enrollment at the institution, and it includes full-time, first-time, degree/certificate-seeking undergraduates who first enrolled at any time during the academic year. For programs less than 1 year in length, this represents the cost for the full program.
 - **CONTROL**
 Control is the ownership of the institution with 1=Public, 2=Private non profit, 3=Private for profit.
 - **GRAD_DEBT_MDN**
@@ -60,6 +69,7 @@ Instructional expenditures divided by the number of FTE students (undergraduates
 Average faculty salary per month, calculated from the IPEDS Human Resources component. This metric is calculated as the total salary outlays divided by the number of months worked for all full-time nonmedical instructional staff. Prior to the 2011-12 academic year, when months worked were reported in groups, the value for 9-10 months is estimated as 9.5 months and the value for 11-12 months is estimated as 11.5 months. Values prior to the 2003-04 academic year are limited to degree-granting institutions for consistency with values in subsequent academic years.
 
 ## First Try
+
 As I mentioned earlier, this dataset has null values of the following proportion in each column:
 
 | Column        | Null Proportion |
@@ -76,6 +86,7 @@ As I mentioned earlier, this dataset has null values of the following proportion
 | LOCALE        |     7.5         |
 
 Our approach is going to be as follows:
+
 1. Remove all nulls from the dataset.
 2. Randomly assign nulls to the dataset that is proportional to the actual nulls in the original dataset. We are going to do this so that when we impute the data, we can get some error metrics and see how close we were.
 3. Impute values.
@@ -182,11 +193,13 @@ print(error_dicts["bayesian_ridge_regression"])
 ![knn residuals](/media/legacy/knn_residuals.png)
 
 When we look at the error metrics we see that random forest did perform the best with the following results:
+
 - MAE: $3,481.87
 - MSE: 30,602,315.13
 - RMSE: $5,531.94
 
 Following random forest regression was bayes ridge regression:
+
 - MAE: $4,292.5
 - MSE: 37,296,221.96
 - RMSE: $6,107.06
@@ -198,11 +211,5 @@ Looking at the residuals plots, we can see that all the algorithms struggled wit
 This will affect most algorithms that assume a Gaussian distribution. To mitigate this we can log transform the data.
 
 ## Conclusion
+
 I was going to do some feature engineering, like log transforming the variables to mitigate the skewness, and perform one-hot encoding to incorporate the regional categorical data into the models, but this post is a bit longer than I intended. If you enjoyed this post, stay tuned as I try to optimize these models as much as I can!
-
-<hr>
-
-If you feel like this helped you out, feel free to click the link below and support this post. Here's my cat Vader for encouragement.
-
-![vader](/media/legacy/vader.jpg)
-

@@ -4,7 +4,7 @@ date: "2024-03-21"
 description: "Parsing fastq files with using python and no libraries"
 tags: ["technical", "software", "data", "bioinformatics"]
 category: "technical"
-draft: true
+draft: false
 ---
 
 ## Intro
@@ -44,6 +44,7 @@ NAGAACTTGGCGGCGAATGGGCTGACCGCTTCCTCGTGCTTTACGGTATCGCCGCTCCCGATTCGCAGCGCATCGCCTTC
 Going into each detail of a record is a task for another post. For now we are going to focus on one aspect, the quality score or ***Phred score***.
 
 ## Phred Scores
+
 The phred score which is the 4th line in each record contains the likelihood the sequencer made an incorrect base call. This confidence is a probability.
 
 > "But Jon, how is "#" a probability?"
@@ -65,6 +66,7 @@ That's enough for the background, let's start parsing some files.
 You can download an example fastq file [here](https://zenodo.org/records/3736457).
 
 The first thing we are going to do is write a function that will open our file and get the line that contains the quality scores.
+
 ```python
 def parse_fastq(input_fastq):
     with open(input_fastq, "r") as input_handle:
@@ -79,10 +81,12 @@ The *next()* function will iterate to the next line, so essentially we are sayin
 The yield generator returns a generator object which can be iterated over in a for loop. We do this because there will be millions of sequences which we won't be able to hold in memory.
 
 Next, we create a function that will calculate the quality score from each individual character.
+
 ```python
 def calculate_phred_scores(quality_score):
     return [ord(char) - 33 for char in quality_score]
 ```
+
 This function uses list comprehension to calculate the ASCII value for each character in the line and create a list.
 
 Finally, we will define a *main()* function that will contain the bulk of our logic.

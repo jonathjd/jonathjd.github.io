@@ -4,7 +4,7 @@ date: "2024-03-25"
 description: "Write a script that gets weekly rental listings from the RentCastAPI with Python in less than 100 lines of code"
 tags: ["technical", "data", "programming"]
 category: "technical"
-draft: true
+draft: false
 ---
 
 # Intro
@@ -99,11 +99,12 @@ EMAIL = "<EMAIL>"
 PASSWORD = "<GOOGLE APP PASSWORD>"
 NUMBER = "<PHONE NUMBER>"
 ```
+
 The carriers are not really sensitive information but doesn't hurt to throw into the `config.py` file.
 
-The email is the email you're going to send messages _from_.
+The email is the email you're going to send messages *from*.
 
-The number is the phone number you will send messages _to_.
+The number is the phone number you will send messages *to*.
 
 If you have a gmail account you'll need to create an App password, which can be done [here](https://accounts.google.com/v3/signin/challenge/pk/presend?TL=AEzbmxweoO9vp-_sP5sLF5QJYo1H4rAkIwxmQREhF7GArceVSQHj-n-mYCpgI9GY&cid=1&continue=https://myaccount.google.com/apppasswords&flowName=GlifWebSignIn&ifkv=ARZ0qKL8ZFbnpz6cXbYMvPNVdNQSWUyeUzs0iWeZZbVl_n5AdQzGXMa2E2ytAtBu0ZnirJcl9DOi9A&rart=ANgoxcct182PUy3TXQrNwS1RK4mjjxYFkxwDeQitdRQ0bKSSvsj8niWFX4b0PEqVvcuTOUS3W-rv5bZBQ7zloTodp9fdZz3mzS1panXUW5TWqKP0xO7qLxY&rpbg=1&sarp=1&scc=1&service=accountsettings&theme=mn&hl=en_US).
 
@@ -285,7 +286,7 @@ The only thing left to do is set up a **cronjob** that will execute this script 
 If you aren't familiar with cronjobs, essentially they tell your computer to execute certain tasks at defined intervals of time. To set one up to execute our script, we open the crontab file from our terminal.
 
 ```bash
-$ crontab -e
+crontab -e
 ```
 
 Enter in the cron syntax outlining how often the task will be executed along with the path to our script.
@@ -300,13 +301,12 @@ The above syntax will execute a script at hour 10 (10am) each day on the third d
 
 Write out the file by pressing esc followed by :wq!
 
-Ensure that the cronjob is correctly set by entering `crontab -l` and you should see your scheduled cronjob! 
+Ensure that the cronjob is correctly set by entering `crontab -l` and you should see your scheduled cronjob!
 
 # Outro
+
 And that's it! Now we'll be able to stay on top of rental listings and jump on a property when it becomes available. 🥷🏽
 
-For the full script head over to my GitHub repo [here](https://github.com/jonathjd/thirty_projects). 
+For the full script head over to my GitHub repo [here](https://github.com/jonathjd/thirty_projects).
 
 Project 4 ✅
-
-![vader](/media/legacy/vader.jpg)
