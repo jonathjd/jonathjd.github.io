@@ -782,6 +782,11 @@ a.tag:active {
     width: 100%;
 }
 
+.prose .math-display {
+    margin: 1.25em 0;
+    overflow-x: auto;
+}
+
 .prose ul, .prose ol {
     padding-left: 1.5rem;
 }

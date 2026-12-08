@@ -375,6 +375,62 @@ func loadArticles(site *Site) error {
 	return nil
 }
 
+// katexSnippet loads KaTeX from a CDN and typesets display math. It is only
+// appended to articles that contain math.
+const katexSnippet = `
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.querySelector('.prose'), {delimiters: [{left: '\\\\[', right: '\\\\]', display: true}]})"></script>
+`
+
+var mathRegexp = regexp.MustCompile(`(?s)\$\$(.+?)\$\$`)
+
+// extractMath replaces $$...$$ blocks outside fenced code with placeholders.
+func extractMath(src []byte) ([]byte, []string) {
+	var blocks []string
+	var out []string
+	var chunk []string
+	inFence := false
+	flush := func() {
+		text := strings.Join(chunk, "\n")
+		chunk = nil
+		text = mathRegexp.ReplaceAllStringFunc(text, func(m string) string {
+			blocks = append(blocks, strings.TrimSpace(m[2:len(m)-2]))
+			return fmt.Sprintf("MATHBLOCKPLACEHOLDER%dX", len(blocks)-1)
+		})
+		out = append(out, text)
+	}
+	for _, line := range strings.Split(string(src), "\n") {
+		if strings.HasPrefix(strings.TrimSpace(line), "```") {
+			if !inFence {
+				flush()
+			}
+			inFence = !inFence
+			out = append(out, line)
+			continue
+		}
+		if inFence {
+			out = append(out, line)
+		} else {
+			chunk = append(chunk, line)
+		}
+	}
+	flush()
+	return []byte(strings.Join(out, "\n")), blocks
+}
+
+// restoreMath swaps placeholders for display-math markup KaTeX will render.
+func restoreMath(html string, blocks []string) string {
+	for i, tex := range blocks {
+		token := fmt.Sprintf("MATHBLOCKPLACEHOLDER%dX", i)
+		repl := `<div class="math-display">\[` + stdhtml.EscapeString(tex) + `\]</div>`
+		html = strings.Replace(html, "<p>"+token+"</p>", repl, 1)
+		html = strings.Replace(html, token, repl, 1)
+	}
+	return html
+}
+
 func parseArticle(data []byte, md goldmark.Markdown) (Article, error) {
 	var article Article
 
@@ -387,13 +443,21 @@ func parseArticle(data []byte, md goldmark.Markdown) (Article, error) {
 		return article, err
 	}
 
+	// Pull $$...$$ math out before markdown sees it (it would mangle
+	// backslashes and underscores), then put it back as KaTeX markup.
+	source, mathBlocks := extractMath(matches[2])
+
 	var buf bytes.Buffer
-	if err := md.Convert(matches[2], &buf); err != nil {
+	if err := md.Convert(source, &buf); err != nil {
 		return article, err
 	}
-	article.Content = template.HTML(buf.String())
-	article.Headings = extractHeadings(buf.String())
-	article.ReadMinutes = readingTime(buf.String())
+	rendered := restoreMath(buf.String(), mathBlocks)
+	article.Headings = extractHeadings(rendered)
+	article.ReadMinutes = readingTime(rendered)
+	if len(mathBlocks) > 0 {
+		rendered += katexSnippet
+	}
+	article.Content = template.HTML(rendered)
 
 	article.ParsedDate, _ = time.Parse("2006-01-02", article.Date)
 
