@@ -19,11 +19,11 @@ The issue I keep running into is I have a fairly diverse set of interests, but a
 - **Python**: Python has always been near and dear to me, although I think most of its use cases will be abstracted away by LLMs. Similar to how HTML has largely been abstracted away in many web apps today.
 - **Cancer and Organ Health Biology**: I currently work for a diagnostics company and have many family members who would benefit greatly from my work there.
 
-As you can see, there are a fairly diverse set of meaty topics I want to learn. However, I think its fitting that I start on a small Python library *pygraphmodel*.
+As you can see, there are a fairly diverse set of meaty topics I want to learn. However, I think it's fitting that I start on a small Python library *pygraphmodel*.
 
 ## Motivation for pygraphmodel
 
-There exist python libraries that help represent and interact with relational databases using objects instead of raw SQL. These are referred to as "Object-Relational Mappers" (ORMs). A good example is [SQLAlchemy](https://www.sqlalchemy.org/) which allows you to define classes that represent tables.
+There exist Python libraries that help represent and interact with relational databases using objects instead of raw SQL. These are referred to as "Object-Relational Mappers" (ORMs). A good example is [SQLAlchemy](https://www.sqlalchemy.org/) which allows you to define classes that represent tables.
 
 ```python
 class User(Base):

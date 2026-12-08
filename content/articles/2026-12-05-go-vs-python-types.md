@@ -17,9 +17,9 @@ If you are like me and got into programming from a non-traditional background, y
 
 > "Types arise informally in any domain to categorize objects according to their usage and behavior."
 
-Another way to say this, is when you have an "Untyped Universe", or a field with a bunch of things/objects/items, We can begin to sort these things into categories based on how they interact with other things/objects/items within and between categories.
+Another way to say this is when you have an "Untyped Universe", or a field with a bunch of things/objects/items, we can begin to sort these things into categories based on how they interact with other things/objects/items within and between categories.
 
-A good example Cardelli uses is that of **bit strings**. In a computer's memory, data is stored via a bit string which *represents* the data it is encoding. This bit string is a contiguous sequence of 1's and 0's. For example, the bit string `110` represents the number 6 when read as an unsigned binary integer. You can classify bit strings in different ways. One such way is creating a set of all 3 length bit strings with a [weight](https://en.wikipedia.org/wiki/Hamming_weight) of 2 would which would be {`110`, `101`, `011`} with each bit string representing 6, 5, and 3 respectively. To the computer, these bit strings are all the same, more or less. But the values these bit strings represent can be further classified based on their behavior with other bit string representations. For example, when read as unsigned integers, `110` and `011` represent 6 and 3, but read as signed integers they represent −2 and 3. We must clearly define what representation we are intending for our operations (say, addition) to be predictable. That is where **types** come in.
+A good example Cardelli uses is that of **bit strings**. In a computer's memory, data is stored via a bit string which *represents* the data it is encoding. This bit string is a contiguous sequence of 1's and 0's. For example, the bit string `110` represents the number 6 when read as an unsigned binary integer. You can classify bit strings in different ways. One such way is creating a set of all 3 length bit strings with a [weight](https://en.wikipedia.org/wiki/Hamming_weight) of 2, which would be {`110`, `101`, `011`} with each bit string representing 6, 5, and 3 respectively. To the computer, these bit strings are all the same, more or less. But the values these bit strings represent can be further classified based on their behavior with other bit string representations. For example, when read as unsigned integers, `110` and `011` represent 6 and 3, but read as signed integers they represent −2 and 3. We must clearly define what representation we are intending for our operations (say, addition) to be predictable. That is where **types** come in.
 
 > When we begin to organize objects (such as bit strings) into categories according to their usage and behavior, we are creating a type system.
 
@@ -51,7 +51,7 @@ The point of this illustration is not to evaluate JavaScript type semantics, but
 
 ## Numeric Types
 
-Python has 3 main numeric types: `float`, `int`, and `complex`. Python does something called **automatic type promotion** meaning if you add 2 of different numeric types, the interpreter will change one into the other behind the scenes, specifically, something called *"widening"*. The below is an example of widening:
+Python has 3 main numeric types: `float`, `int`, and `complex`. Python does something called **automatic type promotion** meaning if you add 2 different numeric types, the interpreter will change one into the other behind the scenes, specifically, something called *"widening"*. The below is an example of widening:
 
 ```python
 >>> 6 + 3.0
@@ -135,4 +135,4 @@ X: typing.Final = 5
 X = 6 # Mypy will fail
 ```
 
-I think this is a good place to stop. Composite types will likely each need their own treatment. If you want to see my conflicted love hate relationship with Python types, checkout this article [here](https://jonathjd.github.io/articles/2026-11-25-love-hate-python.html) Cheers~
+I think this is a good place to stop. Composite types will likely each need their own treatment. If you want to see my conflicted love-hate relationship with Python types, check out this article [here](https://jonathjd.github.io/articles/2026-11-25-love-hate-python.html) Cheers~

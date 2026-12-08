@@ -10,7 +10,7 @@ draft: false
   <img src="/media/wrench-image.jpg" alt="A wrench" />
 </figure>
 
-As I discussed in a previous [article](https://jonathjd.github.io/articles/2026-10-19-learning-architecture.html) I will be going through *Learning Go: An Idiomatic Approach to Real-World Go Programming* by [Jon Bodner](https://a.co/d/0gWDSMoE) and along the way I will be comparing with modern Python. First, up is setting up your development environment.
+As I discussed in a previous [article](https://jonathjd.github.io/articles/2026-10-19-learning-architecture.html) I will be going through *Learning Go: An Idiomatic Approach to Real-World Go Programming* by [Jon Bodner](https://a.co/d/0gWDSMoE) and along the way I will be comparing with modern Python. First up is setting up your development environment.
 
 ## Different but the same philosophies
 
@@ -25,7 +25,7 @@ sudo apt update
 sudo apt install golang-go python3 python3-venv python3-pip
 ```
 
-Here's a breakdown of the functionality the Go binary ships with and their Python corollaries:
+Here's a breakdown of the functionality the Go binary ships with and their Python counterparts:
 
 | Go command | Python equivalent |
 |---|---|
@@ -75,13 +75,13 @@ func main();
 };
 ```
 
-There also exists `goimports` which sorts your imports, although this doesn't ship with the go binary.
+There also exists `goimports` which sorts your imports, although this doesn't ship with the Go binary.
 
 ## Task Runners
 
 When it comes to task runners, there seems to be pretty strong agreement in both Go and Python. I've only seen [Makefiles](https://makefiletutorial.com/) in the wild, but allow me to plug [Justfiles](https://just.systems/man/en/) for *just* a moment.
 
-Justfiles are a handy way to run repeated commands easily. Admittedly, it seems Go has less of a variety of commands to memorize than Python, but nonetheless, I find the reasons below as great reasons to roll with them over Makefiles.
+Justfiles are a handy way to run repeated commands easily. Admittedly, it seems Go has less of a variety of commands to memorize than Python, but nonetheless, I find the reasons below great reasons to roll with them over Makefiles.
 
 - `Just` comes with a formatter which is a lifesaver. If you've ever had issues with tabs vs. spaces in application code, it's a nightmare with Makefiles.
 - `Just` can be and executed from any subdirectory. It will execute the first matching recipe of the first Justfile it finds. This means, if your Justfile is in `foo/justfile` but your working directory is `foo/bar/` you can still execute any just recipe with `just {recipe_name}` without having to change working directories like `cd ../ && just {recipe_name}` which is super handy.
@@ -91,4 +91,4 @@ When using `justfiles` I recommend using a {noun} {verb} (e.g. `just backend tes
 
 ## Conclusion
 
-That's it for an overview of tooling. We will dive into specifics, like formatting, types, and specific tools in follow up articles.
+That's it for an overview of tooling. We will dive into specifics, like formatting, types, and specific tools in follow-up articles.
