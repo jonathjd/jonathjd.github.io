@@ -1,6 +1,17 @@
 /* Academic Minimalist Theme, with a little arcade in it
    Typography: Literata (serif, Bookerly-like) + IBM Plex Sans, Silkscreen for pixel accents
    Palette: Near-black, warm gray, muted red accent, amber "phosphor" highlight
+
+   Typography rules follow "Refactoring UI" (Adam Wathan & Steve Schoger),
+   chapter "Designing Text". Local copy:
+   ~/Documents/Books/compsci/Refactoring_UI_-_Complete_Package/Refactoring UI v1.0.2.pdf
+   Principles applied here (search "Refactoring UI" below):
+     - one hand-picked type scale in rem, no ad-hoc sizes, no em for sizes
+     - 45-75 characters per line: deliberately NOT capped here; the column
+       width (--w-content) is kept as the author prefers it
+     - line-height shrinks as font size grows (1.65 body, ~1.2 headings)
+     - tighten letter-spacing on large headings, widen it on all-caps labels
+     - left-align long text; keep numbers tabular in tables
 */
 
 :root {
@@ -9,6 +20,19 @@
     --font-sans: 'IBM Plex Sans', -apple-system, sans-serif;
     --font-pixel: 'Silkscreen', 'IBM Plex Sans', monospace;
     --font-mono: 'SF Mono', Consolas, monospace;
+
+    /* Type scale (Refactoring UI, "Designing Text": hand-picked, rem-based).
+       Root is 18px (16px on mobile). Use these instead of raw sizes. */
+    --fs-2xs: 0.7rem;    /* micro labels, pixel-font tags */
+    --fs-xs: 0.8rem;     /* captions, meta, buttons */
+    --fs-sm: 0.875rem;   /* nav, code, secondary text */
+    --fs-base: 0.95rem;  /* article body */
+    --fs-md: 1rem;
+    --fs-lg: 1.125rem;   /* titles, lead text */
+    --fs-xl: 1.25rem;    /* h3 */
+    --fs-2xl: 1.5rem;    /* h2 */
+    --fs-3xl: 2rem;      /* page h1 */
+    --fs-4xl: 2.25rem;   /* hero h1 */
 
     /* Palette */
     --c-bg: #fafaf9;
@@ -41,8 +65,8 @@
 
 @media (prefers-color-scheme: dark) {
     :root {
-        --c-bg: #0c0a09;
-        --c-text: #fafaf9;
+        --c-bg: #141211;
+        --c-text: #e7e5e4;
         --c-text-muted: #a8a29e;
         --c-border: #292524;
         --c-border-strong: #44403c;
@@ -105,22 +129,6 @@ body {
     outline-offset: 3px;
 }
 
-/* Faint CRT scanlines, dark mode only */
-@media (prefers-color-scheme: dark) {
-    body::after {
-        content: "";
-        position: fixed;
-        inset: 0;
-        pointer-events: none;
-        z-index: 100;
-        background: repeating-linear-gradient(
-            to bottom,
-            rgba(255, 255, 255, 0.03) 0 1px,
-            transparent 1px 3px
-        );
-    }
-}
-
 /* Dotted "pixel" rule, used for major dividers */
 .hero,
 .article-header,
@@ -149,7 +157,7 @@ body {
 .nav-brand {
     font-family: var(--font-sans);
     font-weight: 600;
-    font-size: 1rem;
+    font-size: var(--fs-md);
     color: var(--c-text);
     text-decoration: none;
     letter-spacing: -0.01em;
@@ -174,7 +182,7 @@ body {
 
 .nav-links a {
     font-family: var(--font-sans);
-    font-size: 0.875rem;
+    font-size: var(--fs-sm);
     color: var(--c-text-muted);
     text-decoration: none;
     transition: color 0.15s;
@@ -243,20 +251,21 @@ body {
 
 .hero h1 {
     font-family: var(--font-sans);
-    font-size: 2.25rem;
+    font-size: var(--fs-4xl);
     font-weight: 600;
+    line-height: 1.2;
     letter-spacing: -0.02em;
     margin-bottom: 0.5rem;
 }
 
 .hero-title {
-    font-size: 1.125rem;
+    font-size: var(--fs-lg);
     color: var(--c-text-muted);
     margin-bottom: 1.25rem;
 }
 
 .hero-bio {
-    font-size: 1.1rem;
+    font-size: var(--fs-lg);
     line-height: 1.8;
     max-width: 36rem;
     margin-bottom: 1.5rem;
@@ -270,7 +279,7 @@ body {
 
 .hero-links a {
     font-family: var(--font-sans);
-    font-size: 0.875rem;
+    font-size: var(--fs-sm);
     color: var(--c-accent);
     text-decoration: none;
     border-bottom: 1px solid transparent;
@@ -290,7 +299,7 @@ body {
 .section h2,
 .cv-section h2 {
     font-family: var(--font-pixel);
-    font-size: 0.8rem;
+    font-size: var(--fs-xs);
     font-weight: 400;
     text-transform: uppercase;
     letter-spacing: 0.08em;
@@ -331,12 +340,12 @@ body {
 
 .news-item time {
     font-family: var(--font-sans);
-    font-size: 0.8125rem;
+    font-size: var(--fs-xs);
     color: var(--c-text-muted);
 }
 
 .news-content {
-    font-size: 0.95rem;
+    font-size: var(--fs-base);
 }
 
 .news-content p {
@@ -378,7 +387,7 @@ body {
         left: -1.4rem;
         top: 1.2rem;
         font-family: var(--font-sans);
-        font-size: 0.7rem;
+        font-size: var(--fs-2xs);
         color: var(--c-amber);
         opacity: 0;
         transform: translateX(-6px);
@@ -402,7 +411,7 @@ body {
 /* Category label in lists that mix categories */
 .article-cat {
     font-family: var(--font-pixel);
-    font-size: 0.65rem;
+    font-size: var(--fs-2xs);
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--c-text-muted);
@@ -415,13 +424,13 @@ body {
 
 .article-item time {
     font-family: var(--font-sans);
-    font-size: 0.8125rem;
+    font-size: var(--fs-xs);
     color: var(--c-text-muted);
     padding-top: 0.15rem;
 }
 
 .article-title {
-    font-size: 1.1rem;
+    font-size: var(--fs-lg);
     color: var(--c-text);
     text-decoration: none;
     line-height: 1.4;
@@ -432,7 +441,7 @@ body {
 }
 
 .article-desc {
-    font-size: 0.9rem;
+    font-size: var(--fs-sm);
     color: var(--c-text-muted);
     margin-top: 0.35rem;
     line-height: 1.6;
@@ -442,7 +451,7 @@ body {
     display: inline-block;
     margin-top: 1rem;
     font-family: var(--font-sans);
-    font-size: 0.875rem;
+    font-size: var(--fs-sm);
     color: var(--c-accent);
     text-decoration: none;
 }
@@ -458,15 +467,16 @@ body {
 }
 
 .article-header h1 {
-    font-size: 2rem;
+    font-size: var(--fs-3xl);
     font-weight: 600;
-    line-height: 1.3;
+    line-height: 1.2; /* big text needs less line-height (Refactoring UI) */
+    letter-spacing: -0.01em; /* tighten large serif headlines */
     margin-bottom: 0.75rem;
 }
 
 .article-meta {
     font-family: var(--font-sans);
-    font-size: 0.875rem;
+    font-size: var(--fs-sm);
     color: var(--c-text-muted);
     display: flex;
     flex-wrap: wrap;
@@ -511,7 +521,7 @@ body {
 .tag {
     display: inline-block;
     font-family: var(--font-pixel);
-    font-size: 0.7rem;
+    font-size: var(--fs-2xs);
     letter-spacing: 0.02em;
     color: var(--c-text-muted);
     background: var(--c-bg);
@@ -536,7 +546,7 @@ a.tag:active {
 /* Table of Contents */
 .toc {
     font-family: var(--font-sans);
-    font-size: 0.85rem;
+    font-size: var(--fs-sm);
     border: 1px solid var(--c-border-strong);
     box-shadow: 3px 3px 0 var(--c-border);
     padding: 0.6rem 1rem;
@@ -546,7 +556,7 @@ a.tag:active {
 .toc summary {
     cursor: pointer;
     font-family: var(--font-pixel);
-    font-size: 0.75rem;
+    font-size: var(--fs-2xs);
     letter-spacing: 0.04em;
     color: var(--c-text-muted);
     list-style: none;
@@ -609,7 +619,7 @@ a.tag:active {
 
 .tag-count-line {
     font-family: var(--font-sans);
-    font-size: 0.875rem;
+    font-size: var(--fs-sm);
     color: var(--c-text-muted);
     margin-bottom: 1.5rem;
 }
@@ -621,7 +631,7 @@ a.tag:active {
 }
 
 .tag-lg {
-    font-size: 0.8rem;
+    font-size: var(--fs-xs);
     padding: 0.35rem 0.7rem;
 }
 
@@ -632,23 +642,39 @@ a.tag:active {
 
 /* Prose */
 .prose {
-    line-height: 1.85;
+    font-size: var(--fs-base);
+    line-height: 1.65; /* Refactoring UI: shorter measure and body size => ~1.5-1.7 */
+    text-rendering: optimizeLegibility;
+    hyphens: manual;
+}
+
+.prose p,
+.prose li {
+    text-wrap: pretty;
+    hanging-punctuation: first;
+    font-variant-numeric: oldstyle-nums;
 }
 
 .prose > * + * {
-    margin-top: 1.25em;
+    margin-top: 1.4em;
 }
 
+
 .prose h2 {
-    font-size: 1.5rem;
+    font-size: var(--fs-2xl);
     font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.005em;
+    text-wrap: balance;
     margin-top: 2em;
     margin-bottom: 0.75em;
 }
 
 .prose h3 {
-    font-size: 1.25rem;
+    font-size: var(--fs-xl);
     font-weight: 600;
+    line-height: 1.3;
+    text-wrap: balance;
     margin-top: 1.75em;
     margin-bottom: 0.5em;
 }
@@ -665,7 +691,7 @@ a.tag:active {
 
 .prose code {
     font-family: var(--font-mono);
-    font-size: 0.875em;
+    font-size: var(--fs-sm);
     background: var(--c-border);
     padding: 0.15em 0.35em;
     border-radius: 3px;
@@ -676,7 +702,7 @@ a.tag:active {
     padding: 1rem 1.25rem;
     border-radius: 4px;
     overflow-x: auto;
-    font-size: 0.875rem;
+    font-size: var(--fs-sm);
     line-height: 1.6;
 }
 
@@ -737,7 +763,6 @@ a.tag:active {
 .prose blockquote {
     border-left: 3px solid var(--c-accent);
     padding-left: 1.25rem;
-    font-style: italic;
     color: var(--c-text-muted);
 }
 
@@ -745,6 +770,29 @@ a.tag:active {
     background: var(--c-select);
     color: var(--c-text);
     padding: 0 0.1em;
+}
+
+.prose table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--fs-sm);
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+}
+
+.prose th,
+.prose td {
+    text-align: left; /* right-align only numeric columns (Refactoring UI) */
+    vertical-align: top;
+    padding: 0.5em 0.9em 0.5em 0;
+    border-bottom: 1px solid var(--c-border-strong);
+}
+
+.prose th {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    color: var(--c-text-muted);
+    border-bottom-width: 2px;
 }
 
 .prose img {
@@ -767,7 +815,7 @@ a.tag:active {
 
 .prose figure.banner figcaption {
     margin-top: 0.5rem;
-    font-size: 0.8rem;
+    font-size: var(--fs-xs);
     color: var(--c-text-muted);
     text-align: center;
 }
@@ -814,7 +862,7 @@ a.tag:active {
 
 .article-nav a {
     font-family: var(--font-sans);
-    font-size: 0.875rem;
+    font-size: var(--fs-sm);
     color: var(--c-text-muted);
     text-decoration: none;
 }
@@ -850,7 +898,7 @@ a.tag:active {
 
 .xp-label {
     font-family: var(--font-pixel);
-    font-size: 0.7rem;
+    font-size: var(--fs-2xs);
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--c-text-muted);
@@ -858,7 +906,7 @@ a.tag:active {
 
 .xp-button {
     font-family: var(--font-pixel);
-    font-size: 0.8rem;
+    font-size: var(--fs-xs);
     letter-spacing: 0.04em;
     color: var(--c-bg);
     background: var(--c-accent);
@@ -919,13 +967,13 @@ a.tag:active {
 }
 
 .xp-score-value {
-    font-size: 1.35rem;
+    font-size: var(--fs-xl);
     letter-spacing: 0.06em;
     font-variant-numeric: tabular-nums;
 }
 
 .xp-score-unit {
-    font-size: 0.75rem;
+    font-size: var(--fs-2xs);
     margin-left: 0.3em;
 }
 
@@ -940,7 +988,7 @@ a.tag:active {
     top: 0;
     pointer-events: none;
     font-family: var(--font-pixel);
-    font-size: 0.8rem;
+    font-size: var(--fs-xs);
     color: var(--c-amber-text);
     text-shadow: 0 0 6px var(--c-glow);
     white-space: nowrap;
@@ -982,7 +1030,7 @@ a.tag:active {
 /* XP badge in article lists */
 .xp-badge {
     font-family: var(--font-pixel);
-    font-size: 0.7rem;
+    font-size: var(--fs-2xs);
     letter-spacing: 0.04em;
     color: var(--c-amber-text);
     white-space: nowrap;
@@ -996,13 +1044,14 @@ a.tag:active {
 
 .cv-header h1 {
     font-family: var(--font-sans);
-    font-size: 2rem;
+    font-size: var(--fs-3xl);
     font-weight: 600;
+    line-height: 1.2;
     margin-bottom: 0.25rem;
 }
 
 .cv-title {
-    font-size: 1.125rem;
+    font-size: var(--fs-lg);
     color: var(--c-text-muted);
     margin-bottom: 1rem;
 }
@@ -1014,7 +1063,7 @@ a.tag:active {
 
 .cv-contact a {
     font-family: var(--font-sans);
-    font-size: 0.875rem;
+    font-size: var(--fs-sm);
     color: var(--c-accent);
     text-decoration: none;
 }
@@ -1052,7 +1101,7 @@ a.tag:active {
 
 .cv-entry-institution {
     color: var(--c-text-muted);
-    font-size: 0.95rem;
+    font-size: var(--fs-base);
 }
 
 .cv-entry-institution::before {
@@ -1061,14 +1110,14 @@ a.tag:active {
 
 .cv-entry-meta {
     font-family: var(--font-sans);
-    font-size: 0.8125rem;
+    font-size: var(--fs-xs);
     color: var(--c-text-muted);
     display: flex;
     gap: 0.75rem;
 }
 
 .cv-entry-desc {
-    font-size: 0.9rem;
+    font-size: var(--fs-sm);
     color: var(--c-text-muted);
     line-height: 1.7;
     margin-top: 0.25rem;
@@ -1079,7 +1128,7 @@ a.tag:active {
     padding: 2rem;
     text-align: center;
     font-family: var(--font-sans);
-    font-size: 0.8125rem;
+    font-size: var(--fs-xs);
     color: var(--c-text-muted);
 }
 
@@ -1160,7 +1209,7 @@ a.tag:active {
     }
 
     .hero h1 {
-        font-size: 1.75rem;
+        font-size: var(--fs-3xl);
     }
 
     .hero-bio {
