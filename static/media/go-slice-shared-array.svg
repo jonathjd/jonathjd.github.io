@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 278" role="img" aria-labelledby="goshared-title goshared-desc">
+  <title id="goshared-title">Two Go slices sharing the same underlying array</title>
+  <desc id="goshared-desc">Slice v1 points to index 0 with length 4 and capacity 4. Slice v2 (v1[1:3]) points to index 1 of the same underlying array [1, 2, 3, 4] with length 2 and capacity 3.</desc>
+  <style>
+    :root {
+      --ink: #1c1917;
+      --muted: #57534e;
+      --line: #a8a29e;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ink: #e7e5e4;
+        --muted: #a8a29e;
+        --line: #78716c;
+      }
+    }
+    text {
+      font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      fill: var(--ink);
+    }
+    .mono {
+      font-family: 'SF Mono', Consolas, ui-monospace, monospace;
+    }
+    .muted {
+      fill: var(--muted);
+    }
+    .box {
+      fill: none;
+      stroke: var(--ink);
+      stroke-width: 1.25;
+    }
+    .rule {
+      stroke: var(--line);
+      stroke-width: 1;
+    }
+    .arrow {
+      fill: none;
+      stroke: var(--ink);
+      stroke-width: 1.25;
+    }
+    .brace {
+      fill: none;
+      stroke: var(--muted);
+      stroke-width: 1;
+    }
+  </style>
+
+  <defs>
+    <marker id="arrowhead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="var(--ink)" />
+    </marker>
+  </defs>
+
+  <!-- Slice v1 (top-left) -->
+  <text x="40" y="26" class="mono" font-size="12" font-weight="600">v1</text>
+
+  <rect x="40" y="34" width="128" height="84" class="box" />
+  <line x1="40" y1="62" x2="168" y2="62" class="rule" />
+  <line x1="40" y1="90" x2="168" y2="90" class="rule" />
+  <line x1="100" y1="34" x2="100" y2="118" class="rule" />
+
+  <text x="54" y="53" class="mono" font-size="12">ptr</text>
+  <text x="134" y="53" text-anchor="middle" class="mono" font-size="11.5">0x1000</text>
+
+  <text x="54" y="81" class="mono" font-size="12">len</text>
+  <text x="134" y="81" text-anchor="middle" class="mono" font-size="12">4</text>
+
+  <text x="54" y="109" class="mono" font-size="12">cap</text>
+  <text x="134" y="109" text-anchor="middle" class="mono" font-size="12">4</text>
+
+  <!-- Slice v2 (bottom-left) -->
+  <text x="40" y="156" font-size="12"><tspan class="mono" font-weight="600">v2</tspan><tspan class="muted"> = v1[1:3]</tspan></text>
+
+  <rect x="40" y="164" width="128" height="84" class="box" />
+  <line x1="40" y1="192" x2="168" y2="192" class="rule" />
+  <line x1="40" y1="220" x2="168" y2="220" class="rule" />
+  <line x1="100" y1="164" x2="100" y2="248" class="rule" />
+
+  <text x="54" y="183" class="mono" font-size="12">ptr</text>
+  <text x="134" y="183" text-anchor="middle" class="mono" font-size="11.5">0x1008</text>
+
+  <text x="54" y="211" class="mono" font-size="12">len</text>
+  <text x="134" y="211" text-anchor="middle" class="mono" font-size="12">2</text>
+
+  <text x="54" y="239" class="mono" font-size="12">cap</text>
+  <text x="134" y="239" text-anchor="middle" class="mono" font-size="12">3</text>
+
+  <!-- Pointer from v1.ptr -> left edge of backing array [0] -->
+  <polyline points="168,48 208,48 208,131 244,131" class="arrow" marker-end="url(#arrowhead)" />
+
+  <!-- Pointer from v2.ptr -> bottom of backing array [1] -->
+  <polyline points="168,178 368,178 368,154" class="arrow" marker-end="url(#arrowhead)" />
+
+  <!-- Shared backing array: 4 cells × 80px = 320px (x=248..568) -->
+  <text x="408" y="26" text-anchor="middle" font-size="12" font-weight="600">Shared underlying array</text>
+
+  <!-- v1 brace above [0..3] -->
+  <text x="408" y="64" text-anchor="middle" class="muted" font-size="11">v1: len 4, cap 4</text>
+  <path d="M 250 86 Q 250 78 258 78 L 400 78 Q 408 78 408 70 Q 408 78 416 78 L 558 78 Q 566 78 566 86" class="brace" />
+
+  <!-- Index labels -->
+  <text x="288" y="104" text-anchor="middle" class="mono muted" font-size="10.5">[0]</text>
+  <text x="368" y="104" text-anchor="middle" class="mono muted" font-size="10.5">[1]</text>
+  <text x="448" y="104" text-anchor="middle" class="mono muted" font-size="10.5">[2]</text>
+  <text x="528" y="104" text-anchor="middle" class="mono muted" font-size="10.5">[3]</text>
+
+  <rect x="248" y="112" width="320" height="38" class="box" />
+  <line x1="328" y1="112" x2="328" y2="150" class="box" />
+  <line x1="408" y1="112" x2="408" y2="150" class="box" />
+  <line x1="488" y1="112" x2="488" y2="150" class="box" />
+
+  <text x="288" y="136" text-anchor="middle" class="mono" font-size="14">1</text>
+  <text x="368" y="136" text-anchor="middle" class="mono" font-size="14">2</text>
+  <text x="448" y="136" text-anchor="middle" class="mono" font-size="14">3</text>
+  <text x="528" y="136" text-anchor="middle" class="mono" font-size="14">4</text>
+
+  <!-- v2 length brace below [1..2] (x=328..488) -->
+  <path d="M 330 190 Q 330 198 338 198 L 400 198 Q 408 198 408 206 Q 408 198 416 198 L 478 198 Q 486 198 486 190" class="brace" />
+  <text x="408" y="220" text-anchor="middle" font-size="11">v2 len (2)</text>
+
+  <!-- v2 capacity brace below [1..3] (x=328..568) -->
+  <path d="M 330 232 Q 330 240 338 240 L 440 240 Q 448 240 448 248 Q 448 240 456 240 L 558 240 Q 566 240 566 232" class="brace" />
+  <text x="448" y="264" text-anchor="middle" class="muted" font-size="11">v2 cap (3)</text>
+</svg>

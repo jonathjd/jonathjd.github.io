@@ -830,6 +830,24 @@ a.tag:active {
     width: 100%;
 }
 
+.prose figure.diagram {
+    margin: 1.75rem 0;
+}
+
+.prose figure.diagram img {
+    display: block;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.prose figure.diagram figcaption {
+    margin-top: 0.5rem;
+    font-family: var(--font-sans);
+    font-size: var(--fs-xs);
+    color: var(--c-text-muted);
+    text-align: center;
+}
+
 .prose .math-display {
     margin: 1.25em 0;
     overflow-x: auto;

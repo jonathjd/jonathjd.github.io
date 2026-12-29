@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 192" role="img" aria-labelledby="goslice-title goslice-desc">
+  <title id="goslice-title">Go slice header and underlying array</title>
+  <desc id="goslice-desc">Go slice v created with make([]int, 3, 6) consists of a slice header with ptr, len 3, and cap 6, pointing to a contiguous 6-element int backing array with 3 initialized values and 3 spare capacity slots.</desc>
+  <style>
+    :root {
+      --ink: #1c1917;
+      --muted: #57534e;
+      --line: #a8a29e;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ink: #e7e5e4;
+        --muted: #a8a29e;
+        --line: #78716c;
+      }
+    }
+    text {
+      font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      fill: var(--ink);
+    }
+    .mono {
+      font-family: 'SF Mono', Consolas, ui-monospace, monospace;
+    }
+    .muted {
+      fill: var(--muted);
+    }
+    .box {
+      fill: none;
+      stroke: var(--ink);
+      stroke-width: 1.25;
+    }
+    .rule {
+      stroke: var(--line);
+      stroke-width: 1;
+    }
+    .arrow {
+      fill: none;
+      stroke: var(--ink);
+      stroke-width: 1.25;
+    }
+    .brace {
+      fill: none;
+      stroke: var(--muted);
+      stroke-width: 1;
+    }
+  </style>
+
+  <defs>
+    <marker id="arrowhead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="var(--ink)" />
+    </marker>
+  </defs>
+
+  <!-- Slice header (v) -->
+  <text x="44" y="42" class="mono" font-size="12" font-weight="600">v</text>
+
+  <rect x="44" y="52" width="128" height="102" class="box" />
+  <line x1="44" y1="86" x2="172" y2="86" class="rule" />
+  <line x1="44" y1="120" x2="172" y2="120" class="rule" />
+  <line x1="104" y1="52" x2="104" y2="154" class="rule" />
+
+  <text x="58" y="74" class="mono" font-size="12.5">ptr</text>
+  <text x="138" y="74" text-anchor="middle" class="mono" font-size="12">0x1000</text>
+
+  <text x="58" y="108" class="mono" font-size="12.5">len</text>
+  <text x="138" y="108" text-anchor="middle" class="mono" font-size="12.5">3</text>
+
+  <text x="58" y="142" class="mono" font-size="12.5">cap</text>
+  <text x="138" y="142" text-anchor="middle" class="mono" font-size="12.5">6</text>
+
+  <!-- Pointer from ptr to backing array [0] -->
+  <polyline points="172,69 208,69 208,110 236,110" class="arrow" marker-end="url(#arrowhead)" />
+
+  <!-- Length brace above first 3 cells (x=240..402) -->
+  <text x="321" y="38" text-anchor="middle" font-size="11.5">length (3)</text>
+  <path d="M 242 64 Q 242 56 250 56 L 313 56 Q 321 56 321 48 Q 321 56 329 56 L 392 56 Q 400 56 400 64" class="brace" />
+
+  <!-- Backing array: 6 cells × 54px = 324px (x=240..564) -->
+  <text x="267" y="84" text-anchor="middle" class="mono muted" font-size="10.5">[0]</text>
+  <text x="321" y="84" text-anchor="middle" class="mono muted" font-size="10.5">[1]</text>
+  <text x="375" y="84" text-anchor="middle" class="mono muted" font-size="10.5">[2]</text>
+  <text x="429" y="84" text-anchor="middle" class="mono muted" font-size="10.5">[3]</text>
+  <text x="483" y="84" text-anchor="middle" class="mono muted" font-size="10.5">[4]</text>
+  <text x="537" y="84" text-anchor="middle" class="mono muted" font-size="10.5">[5]</text>
+
+  <rect x="240" y="92" width="324" height="36" class="box" />
+  <line x1="294" y1="92" x2="294" y2="128" class="box" />
+  <line x1="348" y1="92" x2="348" y2="128" class="box" />
+  <line x1="402" y1="92" x2="402" y2="128" class="box" />
+  <line x1="456" y1="92" x2="456" y2="128" class="rule" />
+  <line x1="510" y1="92" x2="510" y2="128" class="rule" />
+
+  <!-- Zero values for active elements (len=3) -->
+  <text x="267" y="115" text-anchor="middle" class="mono" font-size="13">0</text>
+  <text x="321" y="115" text-anchor="middle" class="mono" font-size="13">0</text>
+  <text x="375" y="115" text-anchor="middle" class="mono" font-size="13">0</text>
+
+  <!-- Capacity brace below all 6 cells (x=240..564) -->
+  <path d="M 242 136 Q 242 144 250 144 L 394 144 Q 402 144 402 152 Q 402 144 410 144 L 554 144 Q 562 144 562 136" class="brace" />
+  <text x="402" y="170" text-anchor="middle" font-size="11.5">capacity (6)</text>
+</svg>
